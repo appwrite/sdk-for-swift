@@ -115,7 +115,6 @@ public enum ProjectKeyScopes: String, Codable, CustomStringConvertible {
     case reviewsWrite = "reviews.write"
     case presencesRead = "presences.read"
     case presencesWrite = "presences.write"
-    case videosPlay = "videos.play"
     case videosRead = "videos.read"
     case videosWrite = "videos.write"
     case dedicatedDatabasesExecute = "dedicatedDatabases.execute"

@@ -31,6 +31,7 @@ open class Video: Codable {
         case audioSampleRate = "audioSampleRate"
         case timelineStatus = "timelineStatus"
         case timelineError = "timelineError"
+        case renditions = "renditions"
     }
 
     /// Video ID.
@@ -83,6 +84,8 @@ open class Video: Codable {
     public let timelineStatus: AppwriteEnums.VideoTimelineStatus
     /// Why the timeline job failed. Empty unless `timelineStatus` is `error`.
     public let timelineError: String
+    /// Ready renditions of the video, lowest resolution first.
+    public let renditions: [VideoRendition]
 
     init(
         id: String,
@@ -109,7 +112,8 @@ open class Video: Codable {
         audioBitRate: Int,
         audioSampleRate: Int,
         timelineStatus: AppwriteEnums.VideoTimelineStatus,
-        timelineError: String
+        timelineError: String,
+        renditions: [VideoRendition]
     ) {
         self.id = id
         self.createdAt = createdAt
@@ -136,6 +140,7 @@ open class Video: Codable {
         self.audioSampleRate = audioSampleRate
         self.timelineStatus = timelineStatus
         self.timelineError = timelineError
+        self.renditions = renditions
     }
 
     public required init(from decoder: Decoder) throws {
@@ -166,6 +171,7 @@ open class Video: Codable {
         self.audioSampleRate = try container.contains(.audioSampleRate) ? container.decode(Int.self, forKey: .audioSampleRate) : 0
         self.timelineStatus = AppwriteEnums.VideoTimelineStatus(rawValue: try container.contains(.timelineStatus) ? container.decode(String.self, forKey: .timelineStatus) : "pending")!
         self.timelineError = try container.contains(.timelineError) ? container.decode(String.self, forKey: .timelineError) : ""
+        self.renditions = try container.contains(.renditions) ? container.decode([VideoRendition].self, forKey: .renditions) : []
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -196,6 +202,7 @@ open class Video: Codable {
         try container.encode(audioSampleRate, forKey: .audioSampleRate)
         try container.encode(timelineStatus.rawValue, forKey: .timelineStatus)
         try container.encode(timelineError, forKey: .timelineError)
+        try container.encode(renditions, forKey: .renditions)
     }
 
     public func toMap() -> [String: Any] {
@@ -225,6 +232,7 @@ open class Video: Codable {
             "audioSampleRate": audioSampleRate as Any,
             "timelineStatus": timelineStatus.rawValue as Any,
             "timelineError": timelineError as Any,
+            "renditions": renditions.map { $0.toMap() } as Any,
         ]
     }
 
@@ -255,6 +263,7 @@ open class Video: Codable {
             "audioSampleRate": 0,
             "timelineStatus": "pending",
             "timelineError": "",
+            "renditions": [Any](),
         ]
         let map = defaults.merging(map) { _, new in new }
 
@@ -283,7 +292,8 @@ open class Video: Codable {
             audioBitRate: map["audioBitRate"] as! Int,
             audioSampleRate: map["audioSampleRate"] as! Int,
             timelineStatus: AppwriteEnums.VideoTimelineStatus(rawValue: map["timelineStatus"] as! String)!,
-            timelineError: map["timelineError"] as! String
+            timelineError: map["timelineError"] as! String,
+            renditions: (map["renditions"] as! [[String: Any]]).map { VideoRendition.from(map: $0) }
         )
     }
 }
