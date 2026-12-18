@@ -29,8 +29,7 @@ let message = try await messaging.createPush(
     contentAvailable: false, // optional
     critical: false, // optional
     priority: .normal, // optional
-    channelId: "<CHANNEL_ID>", // optional
-    mutableContent: false // optional
+    channelId: "<CHANNEL_ID>" // optional
 )
 
 ```

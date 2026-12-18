@@ -11,7 +11,6 @@ open class Team<T: Codable>: Codable {
         case name = "name"
         case total = "total"
         case prefs = "prefs"
-        case ssoRequired = "ssoRequired"
     }
 
     /// Team ID.
@@ -26,8 +25,6 @@ open class Team<T: Codable>: Codable {
     public let total: Int
     /// Team preferences as a key-value object
     public let prefs: Preferences<T>
-    /// Whether members on the team&#039;s verified domains must reach it through single sign-on. Owners are exempt and can always sign in with any method.
-    public let ssoRequired: Bool
 
     init(
         id: String,
@@ -35,8 +32,7 @@ open class Team<T: Codable>: Codable {
         updatedAt: String,
         name: String,
         total: Int,
-        prefs: Preferences<T>,
-        ssoRequired: Bool
+        prefs: Preferences<T>
     ) {
         self.id = id
         self.createdAt = createdAt
@@ -44,7 +40,6 @@ open class Team<T: Codable>: Codable {
         self.name = name
         self.total = total
         self.prefs = prefs
-        self.ssoRequired = ssoRequired
     }
 
     public required init(from decoder: Decoder) throws {
@@ -56,7 +51,6 @@ open class Team<T: Codable>: Codable {
         self.name = try container.contains(.name) ? container.decode(String.self, forKey: .name) : ""
         self.total = try container.contains(.total) ? container.decode(Int.self, forKey: .total) : 0
         self.prefs = try container.decode(Preferences<T>.self, forKey: .prefs)
-        self.ssoRequired = try container.contains(.ssoRequired) ? container.decode(Bool.self, forKey: .ssoRequired) : false
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -68,7 +62,6 @@ open class Team<T: Codable>: Codable {
         try container.encode(name, forKey: .name)
         try container.encode(total, forKey: .total)
         try container.encode(prefs, forKey: .prefs)
-        try container.encode(ssoRequired, forKey: .ssoRequired)
     }
 
     public func toMap() -> [String: Any] {
@@ -79,7 +72,6 @@ open class Team<T: Codable>: Codable {
             "name": name as Any,
             "total": total as Any,
             "prefs": prefs.toMap() as Any,
-            "ssoRequired": ssoRequired as Any,
         ]
     }
 
@@ -90,7 +82,6 @@ open class Team<T: Codable>: Codable {
             "$updatedAt": "",
             "name": "",
             "total": 0,
-            "ssoRequired": false,
         ]
         let map = defaults.merging(map) { _, new in new }
 
@@ -100,8 +91,7 @@ open class Team<T: Codable>: Codable {
             updatedAt: map["$updatedAt"] as! String,
             name: map["name"] as! String,
             total: map["total"] as! Int,
-            prefs: Preferences.from(map: map["prefs"] as! [String: Any]),
-            ssoRequired: map["ssoRequired"] as! Bool
+            prefs: Preferences.from(map: map["prefs"] as! [String: Any])
         )
     }
 }

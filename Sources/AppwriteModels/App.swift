@@ -30,7 +30,6 @@ open class App: Codable {
         case userId = "userId"
         case installationScopes = "installationScopes"
         case installationRedirectUrl = "installationRedirectUrl"
-        case installs = "installs"
         case secrets = "secrets"
     }
 
@@ -84,8 +83,6 @@ open class App: Codable {
     public let installationScopes: [String]
     /// URL users are redirected to after creating or updating an installation of this application. Empty for no redirect.
     public let installationRedirectUrl: String
-    /// Number of teams that have installed this application plus users that have authorized it.
-    public let installs: Int
     /// List of application secrets.
     public let secrets: [AppSecret]
 
@@ -115,7 +112,6 @@ open class App: Codable {
         userId: String,
         installationScopes: [String],
         installationRedirectUrl: String,
-        installs: Int,
         secrets: [AppSecret]
     ) {
         self.id = id
@@ -143,7 +139,6 @@ open class App: Codable {
         self.userId = userId
         self.installationScopes = installationScopes
         self.installationRedirectUrl = installationRedirectUrl
-        self.installs = installs
         self.secrets = secrets
     }
 
@@ -175,7 +170,6 @@ open class App: Codable {
         self.userId = try container.contains(.userId) ? container.decode(String.self, forKey: .userId) : ""
         self.installationScopes = try container.contains(.installationScopes) ? container.decode([String].self, forKey: .installationScopes) : []
         self.installationRedirectUrl = try container.contains(.installationRedirectUrl) ? container.decode(String.self, forKey: .installationRedirectUrl) : ""
-        self.installs = try container.contains(.installs) ? container.decode(Int.self, forKey: .installs) : 0
         self.secrets = try container.contains(.secrets) ? container.decode([AppSecret].self, forKey: .secrets) : []
     }
 
@@ -207,7 +201,6 @@ open class App: Codable {
         try container.encode(userId, forKey: .userId)
         try container.encode(installationScopes, forKey: .installationScopes)
         try container.encode(installationRedirectUrl, forKey: .installationRedirectUrl)
-        try container.encode(installs, forKey: .installs)
         try container.encode(secrets, forKey: .secrets)
     }
 
@@ -238,7 +231,6 @@ open class App: Codable {
             "userId": userId as Any,
             "installationScopes": installationScopes as Any,
             "installationRedirectUrl": installationRedirectUrl as Any,
-            "installs": installs as Any,
             "secrets": secrets.map { $0.toMap() } as Any,
         ]
     }
@@ -270,7 +262,6 @@ open class App: Codable {
             "userId": "",
             "installationScopes": [Any](),
             "installationRedirectUrl": "",
-            "installs": 0,
             "secrets": [Any](),
         ]
         let map = defaults.merging(map) { _, new in new }
@@ -301,7 +292,6 @@ open class App: Codable {
             userId: map["userId"] as! String,
             installationScopes: map["installationScopes"] as! [String],
             installationRedirectUrl: map["installationRedirectUrl"] as! String,
-            installs: map["installs"] as! Int,
             secrets: (map["secrets"] as! [[String: Any]]).map { AppSecret.from(map: $0) }
         )
     }

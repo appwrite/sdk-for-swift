@@ -9,8 +9,7 @@ let client = Client()
 let locale = Locale(client)
 
 let localeCodeList = try await locale.listCodes(
-    total: false, // optional
-    queries: [] // optional
+    total: false // optional
 )
 
 ```

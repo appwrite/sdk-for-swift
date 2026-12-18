@@ -340,31 +340,26 @@ open class Avatars: Service {
         )
     }
     ///
-    /// Update the profile photo of the currently authenticated user, or of the
-    /// user passed as `userId`. Setting another user's photo needs the
-    /// `users.write` scope, so only API keys and Console admins can pass `userId`.
-    /// The uploaded image takes priority over every other photo source, including
-    /// OAuth2 identity photos, Gravatar, and Libravatar. Updating an already
-    /// customized photo replaces it. The image must be at most 5MB and is sent in
-    /// a single request.
+    /// Update the profile photo of the currently authenticated user. The uploaded
+    /// image takes priority over every other photo source, including OAuth2
+    /// identity photos, Gravatar, and Libravatar. Updating an already customized
+    /// photo replaces it. The image must be at most 5MB and is sent in a single
+    /// request.
     ///
     /// - Parameters:
     ///   - file: InputFile
-    ///   - userId: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.Account<T>
     ///
     open func updatePhoto<T>(
         file: InputFile,
-        userId: String? = nil,
         nestedType: T.Type,
         onProgress: ((UploadProgress) -> Void)? = nil
     ) async throws -> AppwriteModels.Account<T> {
         let apiPath: String = "/avatars/photo"
 
         var apiParams: [String: Any?] = [
-            "file": file,
-            "userId": userId,
+            "file": file
         ]
 
         var apiHeaders: [String: String] = [
@@ -392,53 +387,41 @@ open class Avatars: Service {
     }
 
     ///
-    /// Update the profile photo of the currently authenticated user, or of the
-    /// user passed as `userId`. Setting another user's photo needs the
-    /// `users.write` scope, so only API keys and Console admins can pass `userId`.
-    /// The uploaded image takes priority over every other photo source, including
-    /// OAuth2 identity photos, Gravatar, and Libravatar. Updating an already
-    /// customized photo replaces it. The image must be at most 5MB and is sent in
-    /// a single request.
+    /// Update the profile photo of the currently authenticated user. The uploaded
+    /// image takes priority over every other photo source, including OAuth2
+    /// identity photos, Gravatar, and Libravatar. Updating an already customized
+    /// photo replaces it. The image must be at most 5MB and is sent in a single
+    /// request.
     ///
     /// - Parameters:
     ///   - file: InputFile
-    ///   - userId: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.Account<T>
     ///
     open func updatePhoto(
         file: InputFile,
-        userId: String? = nil,
         onProgress: ((UploadProgress) -> Void)? = nil
     ) async throws -> AppwriteModels.Account<[String: AnyCodable]> {
         return try await updatePhoto(
             file: file,
-            userId: userId,
             nestedType: [String: AnyCodable].self,
             onProgress: onProgress
         )
     }
     ///
-    /// Delete the profile photo of the currently authenticated user, or of the
-    /// user passed as `userId`, and store the built-in static placeholder in its
-    /// place. The placeholder is the user's photo from then on, so it takes
-    /// priority over every other photo source — OAuth2 identity photos,
-    /// Gravatar, Libravatar, and initials — until a new photo is uploaded with
-    /// avatars.updatePhoto.
+    /// Delete the profile photo of the currently authenticated user and store the
+    /// built-in static placeholder in its place. The placeholder is the user's
+    /// photo from then on, so it takes priority over every other photo source —
+    /// OAuth2 identity photos, Gravatar, Libravatar, and initials — until a new
+    /// photo is uploaded with avatars.updatePhoto.
     ///
-    /// - Parameters:
-    ///   - userId: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: Any
     ///
-    open func deletePhoto(
-        userId: String? = nil
-    ) async throws -> Any {
+    open func deletePhoto() async throws -> Any {
         let apiPath: String = "/avatars/photo"
 
-        let apiParams: [String: Any?] = [
-            "userId": userId
-        ]
+        let apiParams: [String: Any] = [:]
 
         let apiHeaders: [String: String] = [
             "X-Appwrite-Project": client.config["project"] ?? "",
@@ -585,162 +568,6 @@ open class Avatars: Service {
 
         return try await client.call(
             method: "GET",
-            path: apiPath,
-            headers: apiHeaders,
-            params: apiParams
-        )
-    }
-    ///
-    /// Returns the photo of a team: the uploaded photo (see
-    /// avatars.updateTeamPhoto), else the initials of the team name, else a
-    /// built-in static placeholder.
-    ///
-    /// - Parameters:
-    ///   - teamId: String
-    ///   - width: Int (optional)
-    ///   - height: Int (optional)
-    ///   - quality: Int (optional)
-    ///   - output: String (optional)
-    /// - Throws: Exception if the request fails
-    /// - Returns: ByteBuffer
-    ///
-    open func getTeamPhoto(
-        teamId: String,
-        width: Int? = nil,
-        height: Int? = nil,
-        quality: Int? = nil,
-        output: String? = nil
-    ) async throws -> ByteBuffer {
-        if teamId.isEmpty {
-            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
-        }
-
-        let apiPath: String = "/avatars/teams/{teamId}/photo"
-            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
-
-        let apiParams: [String: Any?] = [
-            "width": width,
-            "height": height,
-            "quality": quality,
-            "output": output,
-        ]
-
-        let apiHeaders: [String: String] = [
-            "X-Appwrite-Project": client.config["project"] ?? "",
-            "accept": "image/*",
-        ]
-
-        return try await client.call(
-            method: "GET",
-            path: apiPath,
-            headers: apiHeaders,
-            params: apiParams
-        )
-    }
-    ///
-    /// Update the photo of a team. Updating an already customized photo replaces
-    /// it. The image must be at most 5MB and is sent in a single request.
-    ///
-    /// - Parameters:
-    ///   - teamId: String
-    ///   - file: InputFile
-    /// - Throws: Exception if the request fails
-    /// - Returns: AppwriteModels.Team<T>
-    ///
-    open func updateTeamPhoto<T>(
-        teamId: String,
-        file: InputFile,
-        nestedType: T.Type,
-        onProgress: ((UploadProgress) -> Void)? = nil
-    ) async throws -> AppwriteModels.Team<T> {
-        if teamId.isEmpty {
-            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
-        }
-
-        let apiPath: String = "/avatars/teams/{teamId}/photo"
-            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
-
-        var apiParams: [String: Any?] = [
-            "file": file
-        ]
-
-        var apiHeaders: [String: String] = [
-            "X-Appwrite-Project": client.config["project"] ?? "",
-            "content-type": "multipart/form-data",
-            "accept": "application/json",
-        ]
-
-        let converter: (Any) throws -> AppwriteModels.Team<T> = { response in
-            return AppwriteModels.Team.from(map: response as! [String: Any])
-        }
-
-        let idParamName: String? = nil
-        let paramName = "file"
-        return try await client.chunkedUpload(
-            path: apiPath,
-            headers: &apiHeaders,
-            params: &apiParams,
-            paramName: paramName,
-            idParamName: idParamName,
-            converter: converter,
-            onProgress: onProgress,
-            method: "PUT"
-        )
-    }
-
-    ///
-    /// Update the photo of a team. Updating an already customized photo replaces
-    /// it. The image must be at most 5MB and is sent in a single request.
-    ///
-    /// - Parameters:
-    ///   - teamId: String
-    ///   - file: InputFile
-    /// - Throws: Exception if the request fails
-    /// - Returns: AppwriteModels.Team<T>
-    ///
-    open func updateTeamPhoto(
-        teamId: String,
-        file: InputFile,
-        onProgress: ((UploadProgress) -> Void)? = nil
-    ) async throws -> AppwriteModels.Team<[String: AnyCodable]> {
-        return try await updateTeamPhoto(
-            teamId: teamId,
-            file: file,
-            nestedType: [String: AnyCodable].self,
-            onProgress: onProgress
-        )
-    }
-    ///
-    /// Delete the photo of a team and store the built-in static placeholder in its
-    /// place. The placeholder is the team's photo from then on, so it takes
-    /// priority over the initials of the team name until a new photo is uploaded
-    /// with avatars.updateTeamPhoto.
-    ///
-    /// - Parameters:
-    ///   - teamId: String
-    /// - Throws: Exception if the request fails
-    /// - Returns: Any
-    ///
-    open func deleteTeamPhoto(
-        teamId: String
-    ) async throws -> Any {
-        if teamId.isEmpty {
-            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
-        }
-
-        let apiPath: String = "/avatars/teams/{teamId}/photo"
-            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
-
-        let apiParams: [String: Any] = [:]
-
-        let apiHeaders: [String: String] = [
-            "X-Appwrite-Project": client.config["project"] ?? "",
-            "content-type": "application/json",
-            "accept": "application/json",
-        ]
-
-        return try await client.call(
-            method: "DELETE",
             path: apiPath,
             headers: apiHeaders,
             params: apiParams

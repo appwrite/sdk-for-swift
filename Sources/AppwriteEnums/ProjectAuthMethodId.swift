@@ -9,7 +9,6 @@ public enum ProjectAuthMethodId: String, Codable, CustomStringConvertible {
     case jwt = "jwt"
     case phone = "phone"
     case passkey = "passkey"
-    case qr = "qr"
     case ldap = "ldap"
 
     public var description: String {

@@ -9,8 +9,7 @@ let client = Client()
 let avatars = Avatars(client)
 
 let account = try await avatars.updatePhoto(
-    file: InputFile.fromPath("file.png"),
-    userId: "<USER_ID>" // optional
+    file: InputFile.fromPath("file.png")
 )
 
 ```

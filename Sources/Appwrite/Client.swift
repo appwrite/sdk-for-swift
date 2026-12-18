@@ -31,8 +31,8 @@ open class Client {
         "x-sdk-name": "Swift",
         "x-sdk-platform": "server",
         "x-sdk-language": "swift",
-        "x-sdk-version": "25.0.0",
-        "x-appwrite-response-format": "2.8.1",
+        "x-sdk-version": "24.1.0",
+        "x-appwrite-response-format": "2.7.2",
     ]
 
     internal var config: [String: String] = [:]
@@ -42,9 +42,6 @@ open class Client {
     internal var http: HTTPClient
 
     internal var httpForRedirect: HTTPClient
-
-    // A stream may stay quiet for longer than a call may take, so its client has no read timeout.
-    internal var httpForStream: HTTPClient
 
     private static let boundaryChars = "abcdefghijklmnopqrstuvwxyz1234567890"
 
@@ -57,7 +54,6 @@ open class Client {
     public init() {
         http = Client.createHTTP()
         httpForRedirect = Client.createHTTP(redirectConfiguration: .disallow)
-        httpForStream = Client.createHTTP(readTimeout: nil)
         addUserAgentHeader()
         addOriginHeader()
     }
@@ -67,7 +63,7 @@ open class Client {
         // Calls follow no redirects: one would carry the API key to wherever it points.
         redirectConfiguration: HTTPClient.Configuration.RedirectConfiguration = .disallow,
         connectTimeout: TimeAmount = .seconds(30),
-        readTimeout: TimeAmount? = .seconds(30)
+        readTimeout: TimeAmount = .seconds(30)
     ) -> HTTPClient {
         let timeout = HTTPClient.Configuration.Timeout(
             connect: connectTimeout,
@@ -97,7 +93,6 @@ open class Client {
         do {
             try http.syncShutdown()
             try httpForRedirect.syncShutdown()
-            try httpForStream.syncShutdown()
         } catch {
             FileHandle.standardError.write(Data("\(error)\n".utf8))
         }
@@ -110,12 +105,11 @@ open class Client {
     ///
     /// @return String
     ///
-    internal static func encodePath(_ value: CustomStringConvertible) throws -> String {
-        let segment = value.description
-        if segment == "." || segment == ".." {
+    internal static func encodePath(_ value: String) throws -> String {
+        if value == "." || value == ".." {
             throw AppwriteError(message: "Path parameter cannot be \".\" or \"..\"")
         }
-        return segment.addingPercentEncoding(withAllowedCharacters: pathSegmentAllowed) ?? ""
+        return value.addingPercentEncoding(withAllowedCharacters: pathSegmentAllowed) ?? ""
     }
 
     ///
@@ -251,21 +245,6 @@ open class Client {
     }
 
     ///
-    /// Set ForwardedIP
-    ///
-    /// The IP address of the client that made the request
-    ///
-    /// @param String value
-    ///
-    /// @return Client
-    ///
-    open func setForwardedIP(_ value: String) -> Client {
-        config["forwardedip"] = value
-        _ = addHeader(key: "X-Forwarded-IP", value: value)
-        return self
-    }
-
-    ///
     /// Set Cookie
     ///
     /// The user cookie to authenticate with. Used by SDKs that forward an incoming Cookie header in server-side runtimes.
@@ -336,8 +315,6 @@ open class Client {
         self.selfSigned = status
         try! http.syncShutdown()
         http = Client.createHTTP(selfSigned: status)
-        try! httpForStream.syncShutdown()
-        httpForStream = Client.createHTTP(selfSigned: status, readTimeout: nil)
         return self
     }
 
@@ -518,48 +495,6 @@ open class Client {
         return response.headers["location"].first
     }
 
-    ///
-    /// Call an endpoint that responds with server-sent events
-    ///
-    /// The request is sent when the returned stream is read, and each event is returned as it arrives.
-    ///
-    /// @param String method
-    /// @param String path
-    /// @param Dictionary<String, Any?> params
-    /// @param Dictionary<String, String> headers
-    /// @return EventStream
-    /// @throws Exception while the stream is read, when the request is refused or the stream sends an `error` event
-    ///
-    open func stream(
-        method: String,
-        path: String = "",
-        headers: [String: String] = [:],
-        params: [String: Any?] = [:]
-    ) -> EventStream {
-        return EventStream { [self] in
-            let request = try prepareRequest(
-                method: method,
-                path: path,
-                headers: headers,
-                params: params
-            )
-
-            // The time limit is for the response to start. The events may take as long as they need.
-            let response = try await httpForStream.execute(
-                request,
-                timeout: .seconds(30)
-            )
-
-            guard response.status.code < 300 else {
-                // Refused, so there is no stream: read as a call reads it, which throws the error.
-                let _: Bool = try await read(response)
-                return nil
-            }
-
-            return response.body
-        }
-    }
-
     private func prepareRequest(
         method: String,
         path: String = "",
@@ -615,13 +550,6 @@ open class Client {
             timeout: .seconds(30)
         )
 
-        return try await read(response, converter: converter)
-    }
-
-    private func read<T>(
-        _ response: HTTPClientResponse,
-        converter: ((Any) throws -> T)? = nil
-    ) async throws -> T {
         if let warning = response.headers["x-appwrite-warning"].first {
             warning.split(separator: ";").forEach { warning in
                 fputs("Warning: \(warning)\n", stderr)

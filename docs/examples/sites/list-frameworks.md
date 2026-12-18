@@ -9,8 +9,7 @@ let client = Client()
 let sites = Sites(client)
 
 let frameworkList = try await sites.listFrameworks(
-    total: false, // optional
-    queries: [] // optional
+    total: false // optional
 )
 
 ```

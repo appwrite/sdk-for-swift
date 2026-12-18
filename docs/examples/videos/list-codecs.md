@@ -8,9 +8,6 @@ let client = Client()
 
 let videos = Videos(client)
 
-let videoCodecList = try await videos.listCodecs(
-    queries: [], // optional
-    total: false // optional
-)
+let videoCodecList = try await videos.listCodecs()
 
 ```

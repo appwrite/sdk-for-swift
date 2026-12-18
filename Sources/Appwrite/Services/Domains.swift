@@ -54,16 +54,6 @@ open class Domains: Service {
     /// DNS provider is properly configured. After creating the domain, you can use
     /// the verification endpoint to check if the domain is ready to be used.
     ///
-    /// If another organization already holds the domain, prove that you control
-    /// its DNS by adding the TXT record at `_appwrite.<domain>` the
-    /// `domain_claim_required` error names, then create the domain again: it moves
-    /// to your organization, and the other organization's domain and its DNS
-    /// records are deleted. Its value names your organization and the generation
-    /// of it the claim is for, so a record left behind by a deleted organization
-    /// claims nothing; remove the record once the domain has moved. A domain
-    /// registered through Appwrite by another organization cannot be claimed this
-    /// way.
-    ///
     /// - Parameters:
     ///   - teamId: String
     ///   - domain: String
@@ -810,88 +800,6 @@ open class Domains: Service {
         )
     }
     ///
-    /// Get whether the registrant's contact details are hidden in the public WHOIS
-    /// record of a domain registered with Appwrite.
-    ///
-    /// - Parameters:
-    ///   - domainId: String
-    /// - Throws: Exception if the request fails
-    /// - Returns: AppwriteModels.DomainPrivacy
-    ///
-    open func getPrivacy(
-        domainId: String
-    ) async throws -> AppwriteModels.DomainPrivacy {
-        if domainId.isEmpty {
-            throw AppwriteError(message: "Missing required parameter: \"domainId\"")
-        }
-
-        let apiPath: String = "/domains/{domainId}/privacy"
-            .replacingOccurrences(of: "{domainId}", with: try Client.encodePath(domainId))
-
-        let apiParams: [String: Any] = [:]
-
-        let apiHeaders: [String: String] = [
-            "X-Appwrite-Project": client.config["project"] ?? "",
-            "accept": "application/json",
-        ]
-
-        let converter: (Any) throws -> AppwriteModels.DomainPrivacy = { response in
-            return AppwriteModels.DomainPrivacy.from(map: response as! [String: Any])
-        }
-
-        return try await client.call(
-            method: "GET",
-            path: apiPath,
-            headers: apiHeaders,
-            params: apiParams,
-            converter: converter
-        )
-    }
-    ///
-    /// Hide or show the registrant's contact details in the public WHOIS record of
-    /// a domain registered with Appwrite. New domains have privacy enabled
-    /// wherever their extension supports it.
-    ///
-    /// - Parameters:
-    ///   - domainId: String
-    ///   - enabled: Bool
-    /// - Throws: Exception if the request fails
-    /// - Returns: AppwriteModels.DomainPrivacy
-    ///
-    open func updatePrivacy(
-        domainId: String,
-        enabled: Bool
-    ) async throws -> AppwriteModels.DomainPrivacy {
-        if domainId.isEmpty {
-            throw AppwriteError(message: "Missing required parameter: \"domainId\"")
-        }
-
-        let apiPath: String = "/domains/{domainId}/privacy"
-            .replacingOccurrences(of: "{domainId}", with: try Client.encodePath(domainId))
-
-        let apiParams: [String: Any?] = [
-            "enabled": enabled
-        ]
-
-        let apiHeaders: [String: String] = [
-            "X-Appwrite-Project": client.config["project"] ?? "",
-            "content-type": "application/json",
-            "accept": "application/json",
-        ]
-
-        let converter: (Any) throws -> AppwriteModels.DomainPrivacy = { response in
-            return AppwriteModels.DomainPrivacy.from(map: response as! [String: Any])
-        }
-
-        return try await client.call(
-            method: "PATCH",
-            path: apiPath,
-            headers: apiHeaders,
-            params: apiParams,
-            converter: converter
-        )
-    }
-    ///
     /// List DNS records for a given domain. You can use this endpoint to list all
     /// the DNS records
     /// associated with your domain.
@@ -946,7 +854,7 @@ open class Domains: Service {
     ///   - domainId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -955,7 +863,7 @@ open class Domains: Service {
         domainId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1002,7 +910,7 @@ open class Domains: Service {
     ///   - recordId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1012,7 +920,7 @@ open class Domains: Service {
         recordId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1061,7 +969,7 @@ open class Domains: Service {
     ///   - domainId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1070,7 +978,7 @@ open class Domains: Service {
         domainId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1117,7 +1025,7 @@ open class Domains: Service {
     ///   - recordId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1127,7 +1035,7 @@ open class Domains: Service {
         recordId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1177,7 +1085,7 @@ open class Domains: Service {
     ///   - domainId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1186,7 +1094,7 @@ open class Domains: Service {
         domainId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1236,7 +1144,7 @@ open class Domains: Service {
     ///   - recordId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1246,7 +1154,7 @@ open class Domains: Service {
         recordId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1295,7 +1203,7 @@ open class Domains: Service {
     ///   - domainId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1304,7 +1212,7 @@ open class Domains: Service {
         domainId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1351,7 +1259,7 @@ open class Domains: Service {
     ///   - recordId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1361,7 +1269,7 @@ open class Domains: Service {
         recordId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1413,7 +1321,7 @@ open class Domains: Service {
     ///   - domainId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1422,7 +1330,7 @@ open class Domains: Service {
         domainId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1465,7 +1373,7 @@ open class Domains: Service {
     ///   - recordId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1475,7 +1383,7 @@ open class Domains: Service {
         recordId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1523,7 +1431,7 @@ open class Domains: Service {
     ///   - domainId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1532,7 +1440,7 @@ open class Domains: Service {
         domainId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1579,7 +1487,7 @@ open class Domains: Service {
     ///   - recordId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1589,7 +1497,7 @@ open class Domains: Service {
         recordId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1641,8 +1549,8 @@ open class Domains: Service {
     ///   - domainId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
-    ///   - priority: Int (optional)
+    ///   - ttl: Int
+    ///   - priority: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1651,8 +1559,8 @@ open class Domains: Service {
         domainId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
-        priority: Int? = nil,
+        ttl: Int,
+        priority: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1696,8 +1604,8 @@ open class Domains: Service {
     ///   - recordId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
-    ///   - priority: Int (optional)
+    ///   - ttl: Int
+    ///   - priority: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1707,8 +1615,8 @@ open class Domains: Service {
         recordId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
-        priority: Int? = nil,
+        ttl: Int,
+        priority: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1758,7 +1666,7 @@ open class Domains: Service {
     ///   - domainId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1767,7 +1675,7 @@ open class Domains: Service {
         domainId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1816,7 +1724,7 @@ open class Domains: Service {
     ///   - recordId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1826,7 +1734,7 @@ open class Domains: Service {
         recordId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1876,10 +1784,10 @@ open class Domains: Service {
     ///   - domainId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
-    ///   - priority: Int (optional)
-    ///   - weight: Int (optional)
-    ///   - port: Int (optional)
+    ///   - ttl: Int
+    ///   - priority: Int
+    ///   - weight: Int
+    ///   - port: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1888,10 +1796,10 @@ open class Domains: Service {
         domainId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
-        priority: Int? = nil,
-        weight: Int? = nil,
-        port: Int? = nil,
+        ttl: Int,
+        priority: Int,
+        weight: Int,
+        port: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -1930,19 +1838,30 @@ open class Domains: Service {
         )
     }
     ///
-    /// Update an existing SRV record for the given domain. Provide the service
-    /// name and target hostname. If omitted, TTL defaults to 3600 seconds.
-    /// Priority, weight and port each default to 0.
+    /// Update an existing SRV record for the given domain.
+    ///
+    /// Required parameters:
+    /// - domainId: Domain unique ID
+    /// - recordId: DNS record unique ID
+    /// - name: Record name (service name)
+    /// - value: Target hostname for this SRV record
+    /// - ttl: Time to live, in seconds
+    /// - priority: Record priority
+    /// - weight: Record weight
+    /// - port: Port number for the service
+    ///
+    /// Optional parameters:
+    /// - comment: A comment for this record
     ///
     /// - Parameters:
     ///   - domainId: String
     ///   - recordId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
-    ///   - priority: Int (optional)
-    ///   - weight: Int (optional)
-    ///   - port: Int (optional)
+    ///   - ttl: Int
+    ///   - priority: Int
+    ///   - weight: Int
+    ///   - port: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -1952,10 +1871,10 @@ open class Domains: Service {
         recordId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
-        priority: Int? = nil,
-        weight: Int? = nil,
-        port: Int? = nil,
+        ttl: Int,
+        priority: Int,
+        weight: Int,
+        port: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -2005,8 +1924,8 @@ open class Domains: Service {
     /// - Parameters:
     ///   - domainId: String
     ///   - name: String
+    ///   - ttl: Int
     ///   - value: String (optional)
-    ///   - ttl: Int (optional)
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -2014,8 +1933,8 @@ open class Domains: Service {
     open func createRecordTXT(
         domainId: String,
         name: String,
+        ttl: Int,
         value: String? = nil,
-        ttl: Int? = nil,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -2063,7 +1982,7 @@ open class Domains: Service {
     ///   - recordId: String
     ///   - name: String
     ///   - value: String
-    ///   - ttl: Int (optional)
+    ///   - ttl: Int
     ///   - comment: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DnsRecord
@@ -2073,7 +1992,7 @@ open class Domains: Service {
         recordId: String,
         name: String,
         value: String,
-        ttl: Int? = nil,
+        ttl: Int,
         comment: String? = nil
     ) async throws -> AppwriteModels.DnsRecord {
         if domainId.isEmpty {
@@ -2197,43 +2116,6 @@ open class Domains: Service {
 
         return try await client.call(
             method: "DELETE",
-            path: apiPath,
-            headers: apiHeaders,
-            params: apiParams
-        )
-    }
-    ///
-    /// Send the registrant verification email of a domain again. The registrant
-    /// has to open the link in it
-    /// by the domain's `registrantVerificationDeadline`, or the domain can be
-    /// suspended. An email can be
-    /// sent once every 15 minutes.
-    ///
-    /// - Parameters:
-    ///   - domainId: String
-    /// - Throws: Exception if the request fails
-    /// - Returns: Any
-    ///
-    open func createRegistrantVerification(
-        domainId: String
-    ) async throws -> Any {
-        if domainId.isEmpty {
-            throw AppwriteError(message: "Missing required parameter: \"domainId\"")
-        }
-
-        let apiPath: String = "/domains/{domainId}/registrant/verification"
-            .replacingOccurrences(of: "{domainId}", with: try Client.encodePath(domainId))
-
-        let apiParams: [String: Any] = [:]
-
-        let apiHeaders: [String: String] = [
-            "X-Appwrite-Project": client.config["project"] ?? "",
-            "content-type": "application/json",
-            "accept": "application/json",
-        ]
-
-        return try await client.call(
-            method: "POST",
             path: apiPath,
             headers: apiHeaders,
             params: apiParams

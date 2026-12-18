@@ -35,19 +35,6 @@ open class Session: Codable {
         case factors = "factors"
         case secret = "secret"
         case mfaUpdatedAt = "mfaUpdatedAt"
-        case city = "city"
-        case timeZone = "timeZone"
-        case postalCode = "postalCode"
-        case latitude = "latitude"
-        case longitude = "longitude"
-        case continentCode = "continentCode"
-        case weatherCode = "weatherCode"
-        case autonomousSystemNumber = "autonomousSystemNumber"
-        case autonomousSystemOrganization = "autonomousSystemOrganization"
-        case connectionType = "connectionType"
-        case connectionUsageType = "connectionUsageType"
-        case connectionOrganization = "connectionOrganization"
-        case isp = "isp"
     }
 
     /// Session ID.
@@ -110,32 +97,6 @@ open class Session: Codable {
     public let secret: String
     /// Most recent date in ISO 8601 format when the session successfully passed MFA challenge.
     public let mfaUpdatedAt: String
-    /// City
-    public let city: String?
-    /// Name of timezone
-    public let timeZone: String?
-    /// Postal code
-    public let postalCode: String?
-    /// Latitude
-    public let latitude: Double?
-    /// Longitude
-    public let longitude: Double?
-    /// Continent code in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/List_of_country_codes) two-character format
-    public let continentCode: String?
-    /// Weather code associated with the session location
-    public let weatherCode: String?
-    /// Autonomous System Number (ASN) of the session IP
-    public let autonomousSystemNumber: String?
-    /// Organization that owns the ASN
-    public let autonomousSystemOrganization: String?
-    /// Connection type of the session IP (e.g. cable, cellular, corporate)
-    public let connectionType: String?
-    /// User type classification of the session IP (e.g. residential, business, hosting)
-    public let connectionUsageType: String?
-    /// Registered organization of the session IP
-    public let connectionOrganization: String?
-    /// Internet service provider of the session IP
-    public let isp: String?
 
     init(
         id: String,
@@ -167,20 +128,7 @@ open class Session: Codable {
         current: Bool,
         factors: [String],
         secret: String,
-        mfaUpdatedAt: String,
-        city: String?,
-        timeZone: String?,
-        postalCode: String?,
-        latitude: Double?,
-        longitude: Double?,
-        continentCode: String?,
-        weatherCode: String?,
-        autonomousSystemNumber: String?,
-        autonomousSystemOrganization: String?,
-        connectionType: String?,
-        connectionUsageType: String?,
-        connectionOrganization: String?,
-        isp: String?
+        mfaUpdatedAt: String
     ) {
         self.id = id
         self.createdAt = createdAt
@@ -212,19 +160,6 @@ open class Session: Codable {
         self.factors = factors
         self.secret = secret
         self.mfaUpdatedAt = mfaUpdatedAt
-        self.city = city
-        self.timeZone = timeZone
-        self.postalCode = postalCode
-        self.latitude = latitude
-        self.longitude = longitude
-        self.continentCode = continentCode
-        self.weatherCode = weatherCode
-        self.autonomousSystemNumber = autonomousSystemNumber
-        self.autonomousSystemOrganization = autonomousSystemOrganization
-        self.connectionType = connectionType
-        self.connectionUsageType = connectionUsageType
-        self.connectionOrganization = connectionOrganization
-        self.isp = isp
     }
 
     public required init(from decoder: Decoder) throws {
@@ -260,19 +195,6 @@ open class Session: Codable {
         self.factors = try container.contains(.factors) ? container.decode([String].self, forKey: .factors) : []
         self.secret = try container.contains(.secret) ? container.decode(String.self, forKey: .secret) : ""
         self.mfaUpdatedAt = try container.contains(.mfaUpdatedAt) ? container.decode(String.self, forKey: .mfaUpdatedAt) : ""
-        self.city = try container.decodeIfPresent(String.self, forKey: .city)
-        self.timeZone = try container.decodeIfPresent(String.self, forKey: .timeZone)
-        self.postalCode = try container.decodeIfPresent(String.self, forKey: .postalCode)
-        self.latitude = try container.decodeIfPresent(Double.self, forKey: .latitude)
-        self.longitude = try container.decodeIfPresent(Double.self, forKey: .longitude)
-        self.continentCode = try container.decodeIfPresent(String.self, forKey: .continentCode)
-        self.weatherCode = try container.decodeIfPresent(String.self, forKey: .weatherCode)
-        self.autonomousSystemNumber = try container.decodeIfPresent(String.self, forKey: .autonomousSystemNumber)
-        self.autonomousSystemOrganization = try container.decodeIfPresent(String.self, forKey: .autonomousSystemOrganization)
-        self.connectionType = try container.decodeIfPresent(String.self, forKey: .connectionType)
-        self.connectionUsageType = try container.decodeIfPresent(String.self, forKey: .connectionUsageType)
-        self.connectionOrganization = try container.decodeIfPresent(String.self, forKey: .connectionOrganization)
-        self.isp = try container.decodeIfPresent(String.self, forKey: .isp)
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -308,19 +230,6 @@ open class Session: Codable {
         try container.encode(factors, forKey: .factors)
         try container.encode(secret, forKey: .secret)
         try container.encode(mfaUpdatedAt, forKey: .mfaUpdatedAt)
-        try container.encodeIfPresent(city, forKey: .city)
-        try container.encodeIfPresent(timeZone, forKey: .timeZone)
-        try container.encodeIfPresent(postalCode, forKey: .postalCode)
-        try container.encodeIfPresent(latitude, forKey: .latitude)
-        try container.encodeIfPresent(longitude, forKey: .longitude)
-        try container.encodeIfPresent(continentCode, forKey: .continentCode)
-        try container.encodeIfPresent(weatherCode, forKey: .weatherCode)
-        try container.encodeIfPresent(autonomousSystemNumber, forKey: .autonomousSystemNumber)
-        try container.encodeIfPresent(autonomousSystemOrganization, forKey: .autonomousSystemOrganization)
-        try container.encodeIfPresent(connectionType, forKey: .connectionType)
-        try container.encodeIfPresent(connectionUsageType, forKey: .connectionUsageType)
-        try container.encodeIfPresent(connectionOrganization, forKey: .connectionOrganization)
-        try container.encodeIfPresent(isp, forKey: .isp)
     }
 
     public func toMap() -> [String: Any] {
@@ -355,19 +264,6 @@ open class Session: Codable {
             "factors": factors as Any,
             "secret": secret as Any,
             "mfaUpdatedAt": mfaUpdatedAt as Any,
-            "city": city as Any,
-            "timeZone": timeZone as Any,
-            "postalCode": postalCode as Any,
-            "latitude": latitude as Any,
-            "longitude": longitude as Any,
-            "continentCode": continentCode as Any,
-            "weatherCode": weatherCode as Any,
-            "autonomousSystemNumber": autonomousSystemNumber as Any,
-            "autonomousSystemOrganization": autonomousSystemOrganization as Any,
-            "connectionType": connectionType as Any,
-            "connectionUsageType": connectionUsageType as Any,
-            "connectionOrganization": connectionOrganization as Any,
-            "isp": isp as Any,
         ]
     }
 
@@ -436,20 +332,7 @@ open class Session: Codable {
             current: map["current"] as! Bool,
             factors: map["factors"] as! [String],
             secret: map["secret"] as! String,
-            mfaUpdatedAt: map["mfaUpdatedAt"] as! String,
-            city: map["city"] as? String,
-            timeZone: map["timeZone"] as? String,
-            postalCode: map["postalCode"] as? String,
-            latitude: map["latitude"] as? Double,
-            longitude: map["longitude"] as? Double,
-            continentCode: map["continentCode"] as? String,
-            weatherCode: map["weatherCode"] as? String,
-            autonomousSystemNumber: map["autonomousSystemNumber"] as? String,
-            autonomousSystemOrganization: map["autonomousSystemOrganization"] as? String,
-            connectionType: map["connectionType"] as? String,
-            connectionUsageType: map["connectionUsageType"] as? String,
-            connectionOrganization: map["connectionOrganization"] as? String,
-            isp: map["isp"] as? String
+            mfaUpdatedAt: map["mfaUpdatedAt"] as! String
         )
     }
 }

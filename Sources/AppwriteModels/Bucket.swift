@@ -39,7 +39,7 @@ open class Bucket: Codable {
     public let description: String
     /// Bucket enabled.
     public let enabled: Bool
-    /// Maximum file size supported in bytes. A value of 0 uses the server or plan limit.
+    /// Maximum file size supported.
     public let maximumFileSize: Int
     /// Allowed file extensions.
     public let allowedFileExtensions: [String]

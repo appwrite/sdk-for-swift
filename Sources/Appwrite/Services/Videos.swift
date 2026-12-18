@@ -117,22 +117,13 @@ open class Videos: Service {
     /// Get a list of video encode codecs enabled on this instance. Each codec
     /// includes the output formats it may be packaged into.
     ///
-    /// - Parameters:
-    ///   - queries: [String] (optional)
-    ///   - total: Bool (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.VideoCodecList
     ///
-    open func listCodecs(
-        queries: [String]? = nil,
-        total: Bool? = nil
-    ) async throws -> AppwriteModels.VideoCodecList {
+    open func listCodecs() async throws -> AppwriteModels.VideoCodecList {
         let apiPath: String = "/videos/codecs"
 
-        let apiParams: [String: Any?] = [
-            "queries": queries,
-            "total": total,
-        ]
+        let apiParams: [String: Any] = [:]
 
         let apiHeaders: [String: String] = [
             "X-Appwrite-Project": client.config["project"] ?? "",

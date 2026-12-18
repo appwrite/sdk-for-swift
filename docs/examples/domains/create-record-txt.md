@@ -11,8 +11,8 @@ let domains = Domains(client)
 let dnsRecord = try await domains.createRecordTXT(
     domainId: "<DOMAIN_ID>",
     name: "",
+    ttl: 1,
     value: "<VALUE>", // optional
-    ttl: 1, // optional
     comment: "<COMMENT>" // optional
 )
 

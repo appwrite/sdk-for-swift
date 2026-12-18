@@ -9,8 +9,7 @@ let client = Client()
 let locale = Locale(client)
 
 let countryList = try await locale.listCountriesEU(
-    total: false, // optional
-    queries: [] // optional
+    total: false // optional
 )
 
 ```

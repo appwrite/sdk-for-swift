@@ -12,7 +12,7 @@ open class Language: Codable {
 
     /// Language name.
     public let name: String
-    /// Language two-character ISO 639-1 code, or three-character ISO 639-2 code for languages without one, such as `sgn` for sign languages.
+    /// Language two-character ISO 639-1 codes.
     public let code: String
     /// Language native name.
     public let nativeName: String

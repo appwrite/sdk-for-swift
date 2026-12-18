@@ -8,8 +8,6 @@ let client = Client()
 
 let avatars = Avatars(client)
 
-let result = try await avatars.deletePhoto(
-    userId: "<USER_ID>" // optional
-)
+let result = try await avatars.deletePhoto()
 
 ```

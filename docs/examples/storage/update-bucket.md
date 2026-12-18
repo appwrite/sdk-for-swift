@@ -15,7 +15,7 @@ let bucket = try await storage.updateBucket(
     permissions: [Permission.read(Role.any())], // optional
     fileSecurity: false, // optional
     enabled: false, // optional
-    maximumFileSize: 0, // optional
+    maximumFileSize: 1, // optional
     allowedFileExtensions: [], // optional
     compression: .none, // optional
     encryption: false, // optional

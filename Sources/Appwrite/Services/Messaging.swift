@@ -232,7 +232,6 @@ open class Messaging: Service {
     ///   - critical: Bool (optional)
     ///   - priority: AppwriteEnums.MessagePriority (optional)
     ///   - channelId: String (optional)
-    ///   - mutableContent: Bool (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.Message
     ///
@@ -256,8 +255,7 @@ open class Messaging: Service {
         contentAvailable: Bool? = nil,
         critical: Bool? = nil,
         priority: AppwriteEnums.MessagePriority? = nil,
-        channelId: String? = nil,
-        mutableContent: Bool? = nil
+        channelId: String? = nil
     ) async throws -> AppwriteModels.Message {
         let apiPath: String = "/messaging/messages/push"
 
@@ -282,7 +280,6 @@ open class Messaging: Service {
             "critical": critical,
             "priority": priority?.rawValue,
             "channelId": channelId,
-            "mutableContent": mutableContent,
         ]
 
         let apiHeaders: [String: String] = [
@@ -329,7 +326,6 @@ open class Messaging: Service {
     ///   - critical: Bool (optional)
     ///   - priority: AppwriteEnums.MessagePriority (optional)
     ///   - channelId: String (optional)
-    ///   - mutableContent: Bool (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.Message
     ///
@@ -353,8 +349,7 @@ open class Messaging: Service {
         contentAvailable: Bool? = nil,
         critical: Bool? = nil,
         priority: AppwriteEnums.MessagePriority? = nil,
-        channelId: String? = nil,
-        mutableContent: Bool? = nil
+        channelId: String? = nil
     ) async throws -> AppwriteModels.Message {
         if messageId.isEmpty {
             throw AppwriteError(message: "Missing required parameter: \"messageId\"")
@@ -383,7 +378,6 @@ open class Messaging: Service {
             "critical": critical,
             "priority": priority?.rawValue,
             "channelId": channelId,
-            "mutableContent": mutableContent,
         ]
 
         let apiHeaders: [String: String] = [
@@ -2499,104 +2493,6 @@ open class Messaging: Service {
             "name": name,
             "enabled": enabled,
             "customerId": customerId,
-            "apiKey": apiKey,
-            "from": from,
-        ]
-
-        let apiHeaders: [String: String] = [
-            "X-Appwrite-Project": client.config["project"] ?? "",
-            "content-type": "application/json",
-            "accept": "application/json",
-        ]
-
-        let converter: (Any) throws -> AppwriteModels.Provider = { response in
-            return AppwriteModels.Provider.from(map: response as! [String: Any])
-        }
-
-        return try await client.call(
-            method: "PATCH",
-            path: apiPath,
-            headers: apiHeaders,
-            params: apiParams,
-            converter: converter
-        )
-    }
-    ///
-    /// Create a new Telnyx provider.
-    ///
-    /// - Parameters:
-    ///   - providerId: String
-    ///   - name: String
-    ///   - from: String (optional)
-    ///   - apiKey: String (optional)
-    ///   - enabled: Bool (optional)
-    /// - Throws: Exception if the request fails
-    /// - Returns: AppwriteModels.Provider
-    ///
-    open func createTelnyxProvider(
-        providerId: String,
-        name: String,
-        from: String? = nil,
-        apiKey: String? = nil,
-        enabled: Bool? = nil
-    ) async throws -> AppwriteModels.Provider {
-        let apiPath: String = "/messaging/providers/telnyx"
-
-        let apiParams: [String: Any?] = [
-            "providerId": providerId,
-            "name": name,
-            "from": from,
-            "apiKey": apiKey,
-            "enabled": enabled,
-        ]
-
-        let apiHeaders: [String: String] = [
-            "X-Appwrite-Project": client.config["project"] ?? "",
-            "content-type": "application/json",
-            "accept": "application/json",
-        ]
-
-        let converter: (Any) throws -> AppwriteModels.Provider = { response in
-            return AppwriteModels.Provider.from(map: response as! [String: Any])
-        }
-
-        return try await client.call(
-            method: "POST",
-            path: apiPath,
-            headers: apiHeaders,
-            params: apiParams,
-            converter: converter
-        )
-    }
-    ///
-    /// Update the Telnyx provider.
-    ///
-    /// - Parameters:
-    ///   - providerId: String
-    ///   - name: String (optional)
-    ///   - enabled: Bool (optional)
-    ///   - apiKey: String (optional)
-    ///   - from: String (optional)
-    /// - Throws: Exception if the request fails
-    /// - Returns: AppwriteModels.Provider
-    ///
-    open func updateTelnyxProvider(
-        providerId: String,
-        name: String? = nil,
-        enabled: Bool? = nil,
-        apiKey: String? = nil,
-        from: String? = nil
-    ) async throws -> AppwriteModels.Provider {
-        if providerId.isEmpty {
-            throw AppwriteError(message: "Missing required parameter: \"providerId\"")
-        }
-
-        let apiPath: String = "/messaging/providers/telnyx/{providerId}"
-            .replacingOccurrences(of: "{providerId}", with: try Client.encodePath(providerId))
-
-        let apiParams: [String: Any?] = [
-            "name": name,
-            "enabled": enabled,
             "apiKey": apiKey,
             "from": from,
         ]

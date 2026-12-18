@@ -9,8 +9,7 @@ let client = Client()
 let functions = Functions(client)
 
 let runtimeList = try await functions.listRuntimes(
-    total: false, // optional
-    queries: [] // optional
+    total: false // optional
 )
 
 ```

@@ -12,7 +12,7 @@ let documentList = try await databases.deleteDocuments(
     databaseId: "<DATABASE_ID>",
     collectionId: "<COLLECTION_ID>",
     queries: [
-        Query.equal("$id", value: "<DOCUMENT_ID>")
+        "{\"method\":\"equal\", \"attribute\":\"$id\", \"values\":[\"<DOCUMENT_ID>\"]}"
     ], // optional
     transactionId: "<TRANSACTION_ID>" // optional
 )

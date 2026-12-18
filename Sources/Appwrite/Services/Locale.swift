@@ -47,19 +47,16 @@ open class Locale: Service {
     ///
     /// - Parameters:
     ///   - total: Bool (optional)
-    ///   - queries: [String] (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.LocaleCodeList
     ///
     open func listCodes(
-        total: Bool? = nil,
-        queries: [String]? = nil
+        total: Bool? = nil
     ) async throws -> AppwriteModels.LocaleCodeList {
         let apiPath: String = "/locale/codes"
 
         let apiParams: [String: Any?] = [
-            "total": total,
-            "queries": queries,
+            "total": total
         ]
 
         let apiHeaders: [String: String] = [
@@ -85,19 +82,16 @@ open class Locale: Service {
     ///
     /// - Parameters:
     ///   - total: Bool (optional)
-    ///   - queries: [String] (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.ContinentList
     ///
     open func listContinents(
-        total: Bool? = nil,
-        queries: [String]? = nil
+        total: Bool? = nil
     ) async throws -> AppwriteModels.ContinentList {
         let apiPath: String = "/locale/continents"
 
         let apiParams: [String: Any?] = [
-            "total": total,
-            "queries": queries,
+            "total": total
         ]
 
         let apiHeaders: [String: String] = [
@@ -123,19 +117,16 @@ open class Locale: Service {
     ///
     /// - Parameters:
     ///   - total: Bool (optional)
-    ///   - queries: [String] (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.CountryList
     ///
     open func listCountries(
-        total: Bool? = nil,
-        queries: [String]? = nil
+        total: Bool? = nil
     ) async throws -> AppwriteModels.CountryList {
         let apiPath: String = "/locale/countries"
 
         let apiParams: [String: Any?] = [
-            "total": total,
-            "queries": queries,
+            "total": total
         ]
 
         let apiHeaders: [String: String] = [
@@ -161,19 +152,16 @@ open class Locale: Service {
     ///
     /// - Parameters:
     ///   - total: Bool (optional)
-    ///   - queries: [String] (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.CountryList
     ///
     open func listCountriesEU(
-        total: Bool? = nil,
-        queries: [String]? = nil
+        total: Bool? = nil
     ) async throws -> AppwriteModels.CountryList {
         let apiPath: String = "/locale/countries/eu"
 
         let apiParams: [String: Any?] = [
-            "total": total,
-            "queries": queries,
+            "total": total
         ]
 
         let apiHeaders: [String: String] = [
@@ -199,19 +187,16 @@ open class Locale: Service {
     ///
     /// - Parameters:
     ///   - total: Bool (optional)
-    ///   - queries: [String] (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.PhoneList
     ///
     open func listCountriesPhones(
-        total: Bool? = nil,
-        queries: [String]? = nil
+        total: Bool? = nil
     ) async throws -> AppwriteModels.PhoneList {
         let apiPath: String = "/locale/countries/phones"
 
         let apiParams: [String: Any?] = [
-            "total": total,
-            "queries": queries,
+            "total": total
         ]
 
         let apiHeaders: [String: String] = [
@@ -238,19 +223,16 @@ open class Locale: Service {
     ///
     /// - Parameters:
     ///   - total: Bool (optional)
-    ///   - queries: [String] (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.CurrencyList
     ///
     open func listCurrencies(
-        total: Bool? = nil,
-        queries: [String]? = nil
+        total: Bool? = nil
     ) async throws -> AppwriteModels.CurrencyList {
         let apiPath: String = "/locale/currencies"
 
         let apiParams: [String: Any?] = [
-            "total": total,
-            "queries": queries,
+            "total": total
         ]
 
         let apiHeaders: [String: String] = [
@@ -276,19 +258,16 @@ open class Locale: Service {
     ///
     /// - Parameters:
     ///   - total: Bool (optional)
-    ///   - queries: [String] (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.LanguageList
     ///
     open func listLanguages(
-        total: Bool? = nil,
-        queries: [String]? = nil
+        total: Bool? = nil
     ) async throws -> AppwriteModels.LanguageList {
         let apiPath: String = "/locale/languages"
 
         let apiParams: [String: Any?] = [
-            "total": total,
-            "queries": queries,
+            "total": total
         ]
 
         let apiHeaders: [String: String] = [

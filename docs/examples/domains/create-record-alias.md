@@ -12,7 +12,7 @@ let dnsRecord = try await domains.createRecordAlias(
     domainId: "<DOMAIN_ID>",
     name: "",
     value: "<VALUE>",
-    ttl: 1, // optional
+    ttl: 1,
     comment: "<COMMENT>" // optional
 )
 

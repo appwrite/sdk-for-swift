@@ -15,7 +15,6 @@ open class Organization<T: Codable>: Codable {
         case budgetAlerts = "budgetAlerts"
         case budgetNotify = "budgetNotify"
         case budgetCritical = "budgetCritical"
-        case reviewCreditsOverage = "reviewCreditsOverage"
         case billingPlan = "billingPlan"
         case billingPlanId = "billingPlanId"
         case billingPlanDetails = "billingPlanDetails"
@@ -42,7 +41,6 @@ open class Organization<T: Codable>: Codable {
         case billingPlanDowngrade = "billingPlanDowngrade"
         case billingTaxId = "billingTaxId"
         case markedForDeletion = "markedForDeletion"
-        case ssoRequired = "ssoRequired"
         case platform = "platform"
         case projects = "projects"
     }
@@ -67,8 +65,6 @@ open class Organization<T: Codable>: Codable {
     public let budgetNotify: [String]
     /// Budget alert percentages whose push notifications are critical.
     public let budgetCritical: [Int]
-    /// Whether code reviews keep running past the included review credits and bill the extra. When false, reviews stop at the allowance and no extra credits are billed.
-    public let reviewCreditsOverage: Bool
     /// Organization&#039;s billing plan ID.
     public let billingPlan: String
     /// Organization&#039;s billing plan ID.
@@ -121,8 +117,6 @@ open class Organization<T: Codable>: Codable {
     public let billingTaxId: String?
     /// Marked for deletion
     public let markedForDeletion: Bool
-    /// Whether members on the organization&#039;s verified domains must reach it through single sign-on. Owners are exempt and can always sign in with any method.
-    public let ssoRequired: Bool
     /// Product with which the organization is associated (appwrite or imagine)
     public let platform: String
     /// Selected projects
@@ -139,7 +133,6 @@ open class Organization<T: Codable>: Codable {
         budgetAlerts: [Int],
         budgetNotify: [String],
         budgetCritical: [Int],
-        reviewCreditsOverage: Bool,
         billingPlan: String,
         billingPlanId: String,
         billingPlanDetails: BillingPlan,
@@ -166,7 +159,6 @@ open class Organization<T: Codable>: Codable {
         billingPlanDowngrade: String?,
         billingTaxId: String?,
         markedForDeletion: Bool,
-        ssoRequired: Bool,
         platform: String,
         projects: [String]
     ) {
@@ -180,7 +172,6 @@ open class Organization<T: Codable>: Codable {
         self.budgetAlerts = budgetAlerts
         self.budgetNotify = budgetNotify
         self.budgetCritical = budgetCritical
-        self.reviewCreditsOverage = reviewCreditsOverage
         self.billingPlan = billingPlan
         self.billingPlanId = billingPlanId
         self.billingPlanDetails = billingPlanDetails
@@ -207,7 +198,6 @@ open class Organization<T: Codable>: Codable {
         self.billingPlanDowngrade = billingPlanDowngrade
         self.billingTaxId = billingTaxId
         self.markedForDeletion = markedForDeletion
-        self.ssoRequired = ssoRequired
         self.platform = platform
         self.projects = projects
     }
@@ -230,7 +220,6 @@ open class Organization<T: Codable>: Codable {
         "billing"
     ]
         self.budgetCritical = try container.contains(.budgetCritical) ? container.decode([Int].self, forKey: .budgetCritical) : []
-        self.reviewCreditsOverage = try container.contains(.reviewCreditsOverage) ? container.decode(Bool.self, forKey: .reviewCreditsOverage) : true
         self.billingPlan = try container.contains(.billingPlan) ? container.decode(String.self, forKey: .billingPlan) : "tier-0"
         self.billingPlanId = try container.contains(.billingPlanId) ? container.decode(String.self, forKey: .billingPlanId) : "tier-0"
         self.billingPlanDetails = try container.decode(BillingPlan.self, forKey: .billingPlanDetails)
@@ -257,7 +246,6 @@ open class Organization<T: Codable>: Codable {
         self.billingPlanDowngrade = try container.decodeIfPresent(String.self, forKey: .billingPlanDowngrade)
         self.billingTaxId = try container.decodeIfPresent(String.self, forKey: .billingTaxId)
         self.markedForDeletion = try container.contains(.markedForDeletion) ? container.decode(Bool.self, forKey: .markedForDeletion) : false
-        self.ssoRequired = try container.contains(.ssoRequired) ? container.decode(Bool.self, forKey: .ssoRequired) : false
         self.platform = try container.contains(.platform) ? container.decode(String.self, forKey: .platform) : "appwrite"
         self.projects = try container.contains(.projects) ? container.decode([String].self, forKey: .projects) : []
     }
@@ -275,7 +263,6 @@ open class Organization<T: Codable>: Codable {
         try container.encode(budgetAlerts, forKey: .budgetAlerts)
         try container.encode(budgetNotify, forKey: .budgetNotify)
         try container.encode(budgetCritical, forKey: .budgetCritical)
-        try container.encode(reviewCreditsOverage, forKey: .reviewCreditsOverage)
         try container.encode(billingPlan, forKey: .billingPlan)
         try container.encode(billingPlanId, forKey: .billingPlanId)
         try container.encode(billingPlanDetails, forKey: .billingPlanDetails)
@@ -302,7 +289,6 @@ open class Organization<T: Codable>: Codable {
         try container.encodeIfPresent(billingPlanDowngrade, forKey: .billingPlanDowngrade)
         try container.encodeIfPresent(billingTaxId, forKey: .billingTaxId)
         try container.encode(markedForDeletion, forKey: .markedForDeletion)
-        try container.encode(ssoRequired, forKey: .ssoRequired)
         try container.encode(platform, forKey: .platform)
         try container.encode(projects, forKey: .projects)
     }
@@ -319,7 +305,6 @@ open class Organization<T: Codable>: Codable {
             "budgetAlerts": budgetAlerts as Any,
             "budgetNotify": budgetNotify as Any,
             "budgetCritical": budgetCritical as Any,
-            "reviewCreditsOverage": reviewCreditsOverage as Any,
             "billingPlan": billingPlan as Any,
             "billingPlanId": billingPlanId as Any,
             "billingPlanDetails": billingPlanDetails.toMap() as Any,
@@ -346,7 +331,6 @@ open class Organization<T: Codable>: Codable {
             "billingPlanDowngrade": billingPlanDowngrade as Any,
             "billingTaxId": billingTaxId as Any,
             "markedForDeletion": markedForDeletion as Any,
-            "ssoRequired": ssoRequired as Any,
             "platform": platform as Any,
             "projects": projects as Any,
         ]
@@ -362,13 +346,11 @@ open class Organization<T: Codable>: Codable {
             "budgetAlerts": [75] as [Any],
             "budgetNotify": ["owner", "billing"] as [Any],
             "budgetCritical": [Any](),
-            "reviewCreditsOverage": true,
             "billingPlan": "tier-0",
             "billingPlanId": "tier-0",
             "billingEmail": "",
             "status": "draft",
             "markedForDeletion": false,
-            "ssoRequired": false,
             "platform": "appwrite",
             "projects": [Any](),
         ]
@@ -385,7 +367,6 @@ open class Organization<T: Codable>: Codable {
             budgetAlerts: map["budgetAlerts"] as! [Int],
             budgetNotify: map["budgetNotify"] as! [String],
             budgetCritical: map["budgetCritical"] as! [Int],
-            reviewCreditsOverage: map["reviewCreditsOverage"] as! Bool,
             billingPlan: map["billingPlan"] as! String,
             billingPlanId: map["billingPlanId"] as! String,
             billingPlanDetails: BillingPlan.from(map: map["billingPlanDetails"] as! [String: Any]),
@@ -412,7 +393,6 @@ open class Organization<T: Codable>: Codable {
             billingPlanDowngrade: map["billingPlanDowngrade"] as? String,
             billingTaxId: map["billingTaxId"] as? String,
             markedForDeletion: map["markedForDeletion"] as! Bool,
-            ssoRequired: map["ssoRequired"] as! Bool,
             platform: map["platform"] as! String,
             projects: map["projects"] as! [String]
         )

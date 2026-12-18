@@ -121,7 +121,7 @@ open class Provider: Codable {
             enabled: map["enabled"] as! Bool,
             type: map["type"] as! String,
             credentials: (map["credentials"] as! [String: Any]).mapValues { AnyCodable($0) },
-            options: (map["options"] as? [String: Any])?.mapValues { AnyCodable($0) }
+            options: (map["options"] as? [String: Any] ?? [:]).mapValues { AnyCodable($0) }
         )
     }
 }

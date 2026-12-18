@@ -21,7 +21,6 @@ public enum ProjectPolicyId: String, Codable, CustomStringConvertible {
     case denyRealtimeGuests = "deny-realtime-guests"
     case passkey = "passkey"
     case accountDevices = "account-devices"
-    case aiData = "ai-data"
 
     public var description: String {
         return rawValue

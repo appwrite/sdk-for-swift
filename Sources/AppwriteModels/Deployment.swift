@@ -23,7 +23,6 @@ open class Deployment: Codable {
         case status = "status"
         case buildLogs = "buildLogs"
         case buildDuration = "buildDuration"
-        case buildStartedAt = "buildStartedAt"
         case providerRepositoryName = "providerRepositoryName"
         case providerRepositoryOwner = "providerRepositoryOwner"
         case providerRepositoryUrl = "providerRepositoryUrl"
@@ -70,8 +69,6 @@ open class Deployment: Codable {
     public let buildLogs: String
     /// The current build time in seconds.
     public let buildDuration: Int
-    /// Date the build was submitted in ISO 8601 format. Build time counts from here. Null while the deployment waits to be built.
-    public let buildStartedAt: String?
     /// The name of the vcs provider repository
     public let providerRepositoryName: String
     /// The name of the vcs provider repository owner
@@ -111,7 +108,6 @@ open class Deployment: Codable {
         status: AppwriteEnums.DeploymentStatus,
         buildLogs: String,
         buildDuration: Int,
-        buildStartedAt: String?,
         providerRepositoryName: String,
         providerRepositoryOwner: String,
         providerRepositoryUrl: String,
@@ -140,7 +136,6 @@ open class Deployment: Codable {
         self.status = status
         self.buildLogs = buildLogs
         self.buildDuration = buildDuration
-        self.buildStartedAt = buildStartedAt
         self.providerRepositoryName = providerRepositoryName
         self.providerRepositoryOwner = providerRepositoryOwner
         self.providerRepositoryUrl = providerRepositoryUrl
@@ -173,7 +168,6 @@ open class Deployment: Codable {
         self.status = AppwriteEnums.DeploymentStatus(rawValue: try container.decode(String.self, forKey: .status))!
         self.buildLogs = try container.contains(.buildLogs) ? container.decode(String.self, forKey: .buildLogs) : ""
         self.buildDuration = try container.contains(.buildDuration) ? container.decode(Int.self, forKey: .buildDuration) : 0
-        self.buildStartedAt = try container.decodeIfPresent(String.self, forKey: .buildStartedAt)
         self.providerRepositoryName = try container.contains(.providerRepositoryName) ? container.decode(String.self, forKey: .providerRepositoryName) : ""
         self.providerRepositoryOwner = try container.contains(.providerRepositoryOwner) ? container.decode(String.self, forKey: .providerRepositoryOwner) : ""
         self.providerRepositoryUrl = try container.contains(.providerRepositoryUrl) ? container.decode(String.self, forKey: .providerRepositoryUrl) : ""
@@ -206,7 +200,6 @@ open class Deployment: Codable {
         try container.encode(status.rawValue, forKey: .status)
         try container.encode(buildLogs, forKey: .buildLogs)
         try container.encode(buildDuration, forKey: .buildDuration)
-        try container.encodeIfPresent(buildStartedAt, forKey: .buildStartedAt)
         try container.encode(providerRepositoryName, forKey: .providerRepositoryName)
         try container.encode(providerRepositoryOwner, forKey: .providerRepositoryOwner)
         try container.encode(providerRepositoryUrl, forKey: .providerRepositoryUrl)
@@ -238,7 +231,6 @@ open class Deployment: Codable {
             "status": status.rawValue as Any,
             "buildLogs": buildLogs as Any,
             "buildDuration": buildDuration as Any,
-            "buildStartedAt": buildStartedAt as Any,
             "providerRepositoryName": providerRepositoryName as Any,
             "providerRepositoryOwner": providerRepositoryOwner as Any,
             "providerRepositoryUrl": providerRepositoryUrl as Any,
@@ -301,7 +293,6 @@ open class Deployment: Codable {
             status: AppwriteEnums.DeploymentStatus(rawValue: map["status"] as! String)!,
             buildLogs: map["buildLogs"] as! String,
             buildDuration: map["buildDuration"] as! Int,
-            buildStartedAt: map["buildStartedAt"] as? String,
             providerRepositoryName: map["providerRepositoryName"] as! String,
             providerRepositoryOwner: map["providerRepositoryOwner"] as! String,
             providerRepositoryUrl: map["providerRepositoryUrl"] as! String,

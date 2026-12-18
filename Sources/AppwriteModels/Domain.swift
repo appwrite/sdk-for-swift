@@ -17,8 +17,6 @@ open class Domain: Codable {
         case autoRenewal = "autoRenewal"
         case renewalPrice = "renewalPrice"
         case transferStatus = "transferStatus"
-        case registrantVerificationEmail = "registrantVerificationEmail"
-        case registrantVerificationDeadline = "registrantVerificationDeadline"
         case teamId = "teamId"
         case dnsRecords = "dnsRecords"
     }
@@ -45,10 +43,6 @@ open class Domain: Codable {
     public let renewalPrice: Int
     /// Transfer status for domains being transferred in. Null when the domain is not being transferred.
     public let transferStatus: AppwriteEnums.DomainTransferStatusEnum?
-    /// Registrant email address that still has to be confirmed. Null when no verification is pending.
-    public let registrantVerificationEmail: String?
-    /// Date by which the registrant must confirm their email address, in ISO 8601 format. The domain can be suspended once it passes. Null when no verification is pending.
-    public let registrantVerificationDeadline: String?
     /// Team ID.
     public let teamId: String
     /// Dns records
@@ -66,8 +60,6 @@ open class Domain: Codable {
         autoRenewal: Bool,
         renewalPrice: Int,
         transferStatus: AppwriteEnums.DomainTransferStatusEnum?,
-        registrantVerificationEmail: String?,
-        registrantVerificationDeadline: String?,
         teamId: String,
         dnsRecords: [DnsRecord]
     ) {
@@ -82,8 +74,6 @@ open class Domain: Codable {
         self.autoRenewal = autoRenewal
         self.renewalPrice = renewalPrice
         self.transferStatus = transferStatus
-        self.registrantVerificationEmail = registrantVerificationEmail
-        self.registrantVerificationDeadline = registrantVerificationDeadline
         self.teamId = teamId
         self.dnsRecords = dnsRecords
     }
@@ -106,8 +96,6 @@ open class Domain: Codable {
         } else {
             self.transferStatus = nil
         }
-        self.registrantVerificationEmail = try container.decodeIfPresent(String.self, forKey: .registrantVerificationEmail)
-        self.registrantVerificationDeadline = try container.decodeIfPresent(String.self, forKey: .registrantVerificationDeadline)
         self.teamId = try container.contains(.teamId) ? container.decode(String.self, forKey: .teamId) : ""
         self.dnsRecords = try container.contains(.dnsRecords) ? container.decode([DnsRecord].self, forKey: .dnsRecords) : []
     }
@@ -126,8 +114,6 @@ open class Domain: Codable {
         try container.encode(autoRenewal, forKey: .autoRenewal)
         try container.encode(renewalPrice, forKey: .renewalPrice)
         try container.encodeIfPresent(transferStatus?.rawValue, forKey: .transferStatus)
-        try container.encodeIfPresent(registrantVerificationEmail, forKey: .registrantVerificationEmail)
-        try container.encodeIfPresent(registrantVerificationDeadline, forKey: .registrantVerificationDeadline)
         try container.encode(teamId, forKey: .teamId)
         try container.encode(dnsRecords, forKey: .dnsRecords)
     }
@@ -145,8 +131,6 @@ open class Domain: Codable {
             "autoRenewal": autoRenewal as Any,
             "renewalPrice": renewalPrice as Any,
             "transferStatus": transferStatus?.rawValue as Any,
-            "registrantVerificationEmail": registrantVerificationEmail as Any,
-            "registrantVerificationDeadline": registrantVerificationDeadline as Any,
             "teamId": teamId as Any,
             "dnsRecords": dnsRecords.map { $0.toMap() } as Any,
         ]
@@ -181,8 +165,6 @@ open class Domain: Codable {
             autoRenewal: map["autoRenewal"] as! Bool,
             renewalPrice: map["renewalPrice"] as! Int,
             transferStatus: map["transferStatus"] as? String != nil ? AppwriteEnums.DomainTransferStatusEnum(rawValue: map["transferStatus"] as! String) : nil,
-            registrantVerificationEmail: map["registrantVerificationEmail"] as? String,
-            registrantVerificationDeadline: map["registrantVerificationDeadline"] as? String,
             teamId: map["teamId"] as! String,
             dnsRecords: (map["dnsRecords"] as! [[String: Any]]).map { DnsRecord.from(map: $0) }
         )
