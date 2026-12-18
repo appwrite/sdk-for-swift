@@ -31,7 +31,7 @@ open class Client {
         "x-sdk-name": "Swift",
         "x-sdk-platform": "server",
         "x-sdk-language": "swift",
-        "x-sdk-version": "24.0.0",
+        "x-sdk-version": "24.1.0",
         "x-appwrite-response-format": "2.7.2",
     ]
 
