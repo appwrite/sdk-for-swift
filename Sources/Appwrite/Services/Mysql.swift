@@ -1316,10 +1316,6 @@ open class Mysql: Service {
     ///   - maxConnections: Int (optional)
     ///   - defaultPoolSize: Int (optional)
     ///   - readWriteSplitting: Bool (optional)
-    ///   - poolerCpuRequest: String (optional)
-    ///   - poolerCpuLimit: String (optional)
-    ///   - poolerMemoryRequest: String (optional)
-    ///   - poolerMemoryLimit: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.DedicatedDatabasePooler
     ///
@@ -1328,11 +1324,7 @@ open class Mysql: Service {
         mode: String? = nil,
         maxConnections: Int? = nil,
         defaultPoolSize: Int? = nil,
-        readWriteSplitting: Bool? = nil,
-        poolerCpuRequest: String? = nil,
-        poolerCpuLimit: String? = nil,
-        poolerMemoryRequest: String? = nil,
-        poolerMemoryLimit: String? = nil
+        readWriteSplitting: Bool? = nil
     ) async throws -> AppwriteModels.DedicatedDatabasePooler {
         if databaseId.isEmpty {
             throw AppwriteError(message: "Missing required parameter: \"databaseId\"")
@@ -1346,10 +1338,6 @@ open class Mysql: Service {
             "maxConnections": maxConnections,
             "defaultPoolSize": defaultPoolSize,
             "readWriteSplitting": readWriteSplitting,
-            "poolerCpuRequest": poolerCpuRequest,
-            "poolerCpuLimit": poolerCpuLimit,
-            "poolerMemoryRequest": poolerMemoryRequest,
-            "poolerMemoryLimit": poolerMemoryLimit,
         ]
 
         let apiHeaders: [String: String] = [

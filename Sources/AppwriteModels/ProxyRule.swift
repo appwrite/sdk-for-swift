@@ -23,6 +23,7 @@ open class ProxyRule: Codable {
         case renewAt = "renewAt"
         case expireAt = "expireAt"
         case certificateStatus = "certificateStatus"
+        case records = "records"
         case `protocol` = "protocol"
     }
 
@@ -44,7 +45,7 @@ open class ProxyRule: Codable {
     public let redirectStatusCode: Int
     /// ID of deployment. Used if type is &quot;deployment&quot;
     public let deploymentId: String
-    /// Type of deployment resource: function, site, or dedicatedDatabase.
+    /// Type of deployment resource: function, site, dedicatedDatabase, or sandbox.
     public let deploymentResourceType: AppwriteEnums.ProxyRuleDeploymentResourceType?
     /// ID of deployment&#039;s resource (site or function ID). Used if type is &quot;deployment&quot;
     public let deploymentResourceId: String
@@ -60,6 +61,8 @@ open class ProxyRule: Codable {
     public let expireAt: String
     /// Certificate status, as last reported by the certificate provider. Possible values are &quot;pending&quot;, &quot;processing&quot;, &quot;issued&quot;, &quot;renewing&quot;, &quot;expiring&quot;, &quot;blocked&quot;, &quot;failed&quot;, or &quot;unknown&quot;. &quot;expiring&quot; means the certificate expires soon, or has already expired, and the provider has not renewed it yet, &quot;blocked&quot; means the provider waits on a DNS record from the domain owner, and &quot;failed&quot; means the provider stopped trying or the last issuance or renewal attempt failed. Empty until the certificate is next checked.
     public let certificateStatus: String
+    /// DNS records the domain was last verified against, with what DNS returned for each. The CAA record, when listed, is required. CNAME, A and AAAA records are alternatives: the domain is verified when any one of them is. A TXT ownership record is listed once another project tried to add the domain: while it is required, the domain verifies only when the TXT record also resolves to this project. Empty until the domain is first checked.
+    public let records: [ProxyRuleRecord]?
     /// Ingress protocol for the rule.
     public let `protocol`: AppwriteEnums.ProxyRuleProtocol
 
@@ -81,6 +84,7 @@ open class ProxyRule: Codable {
         renewAt: String,
         expireAt: String,
         certificateStatus: String,
+        records: [ProxyRuleRecord]?,
         `protocol`: AppwriteEnums.ProxyRuleProtocol
     ) {
         self.id = id
@@ -100,6 +104,7 @@ open class ProxyRule: Codable {
         self.renewAt = renewAt
         self.expireAt = expireAt
         self.certificateStatus = certificateStatus
+        self.records = records
         self.`protocol` = `protocol`
     }
 
@@ -127,6 +132,7 @@ open class ProxyRule: Codable {
         self.renewAt = try container.decode(String.self, forKey: .renewAt)
         self.expireAt = try container.contains(.expireAt) ? container.decode(String.self, forKey: .expireAt) : ""
         self.certificateStatus = try container.contains(.certificateStatus) ? container.decode(String.self, forKey: .certificateStatus) : ""
+        self.records = try container.decodeIfPresent([ProxyRuleRecord].self, forKey: .records)
         self.`protocol` = AppwriteEnums.ProxyRuleProtocol(rawValue: try container.contains(.`protocol`) ? container.decode(String.self, forKey: .`protocol`) : "http")!
     }
 
@@ -150,6 +156,7 @@ open class ProxyRule: Codable {
         try container.encode(renewAt, forKey: .renewAt)
         try container.encode(expireAt, forKey: .expireAt)
         try container.encode(certificateStatus, forKey: .certificateStatus)
+        try container.encodeIfPresent(records, forKey: .records)
         try container.encode(`protocol`.rawValue, forKey: .`protocol`)
     }
 
@@ -172,6 +179,7 @@ open class ProxyRule: Codable {
             "renewAt": renewAt as Any,
             "expireAt": expireAt as Any,
             "certificateStatus": certificateStatus as Any,
+            "records": records?.map { $0.toMap() } as Any,
             "protocol": `protocol`.rawValue as Any,
         ]
     }
@@ -215,6 +223,7 @@ open class ProxyRule: Codable {
             renewAt: map["renewAt"] as! String,
             expireAt: map["expireAt"] as! String,
             certificateStatus: map["certificateStatus"] as! String,
+            records: (map["records"] as? [[String: Any]] ?? []).map { ProxyRuleRecord.from(map: $0) },
             `protocol`: AppwriteEnums.ProxyRuleProtocol(rawValue: map["protocol"] as! String)!
         )
     }

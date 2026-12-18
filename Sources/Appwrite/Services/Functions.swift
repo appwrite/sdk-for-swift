@@ -80,6 +80,10 @@ open class Functions: Service {
     ///   - deploymentRetention: Int (optional)
     ///   - interval: Int (optional)
     ///   - description: String (optional)
+    ///   - providerComments: Bool (optional)
+    ///   - providerDeployments: Bool (optional)
+    ///   - providerStatuses: Bool (optional)
+    ///   - framework: String (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.Function
     ///
@@ -107,7 +111,11 @@ open class Functions: Service {
         runtimeSpecification: String? = nil,
         deploymentRetention: Int? = nil,
         interval: Int? = nil,
-        description: String? = nil
+        description: String? = nil,
+        providerComments: Bool? = nil,
+        providerDeployments: Bool? = nil,
+        providerStatuses: Bool? = nil,
+        framework: String? = nil
     ) async throws -> AppwriteModels.Function {
         let apiPath: String = "/functions"
 
@@ -136,6 +144,10 @@ open class Functions: Service {
             "deploymentRetention": deploymentRetention,
             "interval": interval,
             "description": description,
+            "providerComments": providerComments,
+            "providerDeployments": providerDeployments,
+            "providerStatuses": providerStatuses,
+            "framework": framework,
         ]
 
         let apiHeaders: [String: String] = [
@@ -157,20 +169,61 @@ open class Functions: Service {
         )
     }
     ///
+    /// List the web frameworks functions can run on this server, such as Express,
+    /// with the runtimes each one supports.
+    ///
+    /// - Parameters:
+    ///   - queries: [String] (optional)
+    ///   - total: Bool (optional)
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.FunctionFrameworkList
+    ///
+    open func listFrameworks(
+        queries: [String]? = nil,
+        total: Bool? = nil
+    ) async throws -> AppwriteModels.FunctionFrameworkList {
+        let apiPath: String = "/functions/frameworks"
+
+        let apiParams: [String: Any?] = [
+            "queries": queries,
+            "total": total,
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.FunctionFrameworkList = { response in
+            return AppwriteModels.FunctionFrameworkList.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "GET",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
     /// Get a list of all runtimes that are currently active on your instance.
     ///
     /// - Parameters:
     ///   - total: Bool (optional)
+    ///   - queries: [String] (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.RuntimeList
     ///
     open func listRuntimes(
-        total: Bool? = nil
+        total: Bool? = nil,
+        queries: [String]? = nil
     ) async throws -> AppwriteModels.RuntimeList {
         let apiPath: String = "/functions/runtimes"
 
         let apiParams: [String: Any?] = [
-            "total": total
+            "total": total,
+            "queries": queries,
         ]
 
         let apiHeaders: [String: String] = [
@@ -292,6 +345,10 @@ open class Functions: Service {
     ///   - deploymentRetention: Int (optional)
     ///   - interval: Int (optional)
     ///   - description: String (optional)
+    ///   - providerComments: Bool (optional)
+    ///   - providerDeployments: Bool (optional)
+    ///   - providerStatuses: Bool (optional)
+    ///   - framework: String (optional)
     ///   - emailEnabled: Bool (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.Function
@@ -321,6 +378,10 @@ open class Functions: Service {
         deploymentRetention: Int? = nil,
         interval: Int? = nil,
         description: String? = nil,
+        providerComments: Bool? = nil,
+        providerDeployments: Bool? = nil,
+        providerStatuses: Bool? = nil,
+        framework: String? = nil,
         emailEnabled: Bool? = nil
     ) async throws -> AppwriteModels.Function {
         if functionId.isEmpty {
@@ -354,6 +415,10 @@ open class Functions: Service {
             "deploymentRetention": deploymentRetention,
             "interval": interval,
             "description": description,
+            "providerComments": providerComments,
+            "providerDeployments": providerDeployments,
+            "providerStatuses": providerStatuses,
+            "framework": framework,
             "emailEnabled": emailEnabled,
         ]
 
@@ -504,9 +569,9 @@ open class Functions: Service {
     /// version of your code function. To execute your newly uploaded code, you'll
     /// need to update the function's deployment to use your new deployment UID.
     ///
-    /// This endpoint accepts a tar.gz file compressed with your code. Make sure to
-    /// include any dependencies your code has within the compressed file. You can
-    /// learn more about code packaging in the [Appwrite Cloud Functions
+    /// This endpoint accepts a tar or tar.gz file containing your code. Make sure
+    /// to include any dependencies your code has within the archive. You can learn
+    /// more about code packaging in the [Appwrite Cloud Functions
     /// tutorial](https://appwrite.io/docs/functions).
     ///
     /// Use the "command" param to set the entrypoint used to execute your code.

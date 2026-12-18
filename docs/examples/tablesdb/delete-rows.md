@@ -12,7 +12,7 @@ let rowList = try await tablesDB.deleteRows(
     databaseId: "<DATABASE_ID>",
     tableId: "<TABLE_ID>",
     queries: [
-        "{\"method\":\"equal\", \"attribute\":\"$id\", \"values\":[\"<ROW_ID>\"]}"
+        Query.equal("$id", value: "<ROW_ID>")
     ], // optional
     transactionId: "<TRANSACTION_ID>" // optional
 )

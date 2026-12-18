@@ -27,6 +27,7 @@ public enum AnalyticsDimension: String, Codable, CustomStringConvertible {
     case userId = "userId"
     case eventName = "eventName"
     case props = "props"
+    case goal = "goal"
 
     public var description: String {
         return rawValue

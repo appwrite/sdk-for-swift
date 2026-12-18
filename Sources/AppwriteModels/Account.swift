@@ -29,6 +29,8 @@ open class Account<T: Codable>: Codable {
         case accessedAt = "accessedAt"
         case impersonator = "impersonator"
         case impersonatorUserId = "impersonatorUserId"
+        case paymentMethod = "paymentMethod"
+        case paymentMethods = "paymentMethods"
     }
 
     /// User ID.
@@ -79,6 +81,10 @@ open class Account<T: Codable>: Codable {
     public let impersonator: Bool?
     /// ID of the original actor performing the impersonation. Present only when the current request is impersonating another user. Internal audit logs attribute the action to this user, while the impersonated target is recorded only in internal audit payload data.
     public let impersonatorUserId: String?
+    /// Default Payment method
+    public let paymentMethod: String?
+    /// Payment methods
+    public let paymentMethods: [PaymentMethod]?
 
     init(
         id: String,
@@ -104,7 +110,9 @@ open class Account<T: Codable>: Codable {
         targets: [Target],
         accessedAt: String,
         impersonator: Bool?,
-        impersonatorUserId: String?
+        impersonatorUserId: String?,
+        paymentMethod: String?,
+        paymentMethods: [PaymentMethod]?
     ) {
         self.id = id
         self.createdAt = createdAt
@@ -130,6 +138,8 @@ open class Account<T: Codable>: Codable {
         self.accessedAt = accessedAt
         self.impersonator = impersonator
         self.impersonatorUserId = impersonatorUserId
+        self.paymentMethod = paymentMethod
+        self.paymentMethods = paymentMethods
     }
 
     public required init(from decoder: Decoder) throws {
@@ -159,6 +169,8 @@ open class Account<T: Codable>: Codable {
         self.accessedAt = try container.contains(.accessedAt) ? container.decode(String.self, forKey: .accessedAt) : ""
         self.impersonator = try container.decodeIfPresent(Bool.self, forKey: .impersonator)
         self.impersonatorUserId = try container.decodeIfPresent(String.self, forKey: .impersonatorUserId)
+        self.paymentMethod = try container.decodeIfPresent(String.self, forKey: .paymentMethod)
+        self.paymentMethods = try container.decodeIfPresent([PaymentMethod].self, forKey: .paymentMethods)
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -188,6 +200,8 @@ open class Account<T: Codable>: Codable {
         try container.encode(accessedAt, forKey: .accessedAt)
         try container.encodeIfPresent(impersonator, forKey: .impersonator)
         try container.encodeIfPresent(impersonatorUserId, forKey: .impersonatorUserId)
+        try container.encodeIfPresent(paymentMethod, forKey: .paymentMethod)
+        try container.encodeIfPresent(paymentMethods, forKey: .paymentMethods)
     }
 
     public func toMap() -> [String: Any] {
@@ -216,6 +230,8 @@ open class Account<T: Codable>: Codable {
             "accessedAt": accessedAt as Any,
             "impersonator": impersonator as Any,
             "impersonatorUserId": impersonatorUserId as Any,
+            "paymentMethod": paymentMethod as Any,
+            "paymentMethods": paymentMethods?.map { $0.toMap() } as Any,
         ]
     }
 
@@ -263,7 +279,9 @@ open class Account<T: Codable>: Codable {
             targets: (map["targets"] as! [[String: Any]]).map { Target.from(map: $0) },
             accessedAt: map["accessedAt"] as! String,
             impersonator: map["impersonator"] as? Bool,
-            impersonatorUserId: map["impersonatorUserId"] as? String
+            impersonatorUserId: map["impersonatorUserId"] as? String,
+            paymentMethod: map["paymentMethod"] as? String,
+            paymentMethods: (map["paymentMethods"] as? [[String: Any]] ?? []).map { PaymentMethod.from(map: $0) }
         )
     }
 }

@@ -4,6 +4,7 @@ public enum ProxyRuleDeploymentResourceType: String, Codable, CustomStringConver
     case function = "function"
     case site = "site"
     case dedicatedDatabase = "dedicatedDatabase"
+    case sandbox = "sandbox"
 
     public var description: String {
         return rawValue

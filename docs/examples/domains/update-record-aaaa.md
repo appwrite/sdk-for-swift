@@ -13,7 +13,7 @@ let dnsRecord = try await domains.updateRecordAAAA(
     recordId: "<RECORD_ID>",
     name: "",
     value: "",
-    ttl: 1,
+    ttl: 1, // optional
     comment: "<COMMENT>" // optional
 )
 

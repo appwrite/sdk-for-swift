@@ -11,6 +11,7 @@ open class BillingLimits: Codable {
         case executions = "executions"
         case GBHours = "GBHours"
         case imageTransformations = "imageTransformations"
+        case reviewCredits = "reviewCredits"
         case authPhone = "authPhone"
         case budgetLimit = "budgetLimit"
     }
@@ -27,6 +28,8 @@ open class BillingLimits: Codable {
     public let GBHours: Int?
     /// Image transformations limit
     public let imageTransformations: Int?
+    /// Code review credits limit
+    public let reviewCredits: Int?
     /// Auth phone limit
     public let authPhone: Int?
     /// Budget limit percentage
@@ -39,6 +42,7 @@ open class BillingLimits: Codable {
         executions: Int?,
         GBHours: Int?,
         imageTransformations: Int?,
+        reviewCredits: Int?,
         authPhone: Int?,
         budgetLimit: Int?
     ) {
@@ -48,6 +52,7 @@ open class BillingLimits: Codable {
         self.executions = executions
         self.GBHours = GBHours
         self.imageTransformations = imageTransformations
+        self.reviewCredits = reviewCredits
         self.authPhone = authPhone
         self.budgetLimit = budgetLimit
     }
@@ -61,6 +66,7 @@ open class BillingLimits: Codable {
         self.executions = try container.decodeIfPresent(Int.self, forKey: .executions)
         self.GBHours = try container.decodeIfPresent(Int.self, forKey: .GBHours)
         self.imageTransformations = try container.decodeIfPresent(Int.self, forKey: .imageTransformations)
+        self.reviewCredits = try container.decodeIfPresent(Int.self, forKey: .reviewCredits)
         self.authPhone = try container.decodeIfPresent(Int.self, forKey: .authPhone)
         self.budgetLimit = try container.decodeIfPresent(Int.self, forKey: .budgetLimit)
     }
@@ -74,6 +80,7 @@ open class BillingLimits: Codable {
         try container.encodeIfPresent(executions, forKey: .executions)
         try container.encodeIfPresent(GBHours, forKey: .GBHours)
         try container.encodeIfPresent(imageTransformations, forKey: .imageTransformations)
+        try container.encodeIfPresent(reviewCredits, forKey: .reviewCredits)
         try container.encodeIfPresent(authPhone, forKey: .authPhone)
         try container.encodeIfPresent(budgetLimit, forKey: .budgetLimit)
     }
@@ -86,6 +93,7 @@ open class BillingLimits: Codable {
             "executions": executions as Any,
             "GBHours": GBHours as Any,
             "imageTransformations": imageTransformations as Any,
+            "reviewCredits": reviewCredits as Any,
             "authPhone": authPhone as Any,
             "budgetLimit": budgetLimit as Any,
         ]
@@ -99,6 +107,7 @@ open class BillingLimits: Codable {
             executions: map["executions"] as? Int,
             GBHours: map["GBHours"] as? Int,
             imageTransformations: map["imageTransformations"] as? Int,
+            reviewCredits: map["reviewCredits"] as? Int,
             authPhone: map["authPhone"] as? Int,
             budgetLimit: map["budgetLimit"] as? Int
         )

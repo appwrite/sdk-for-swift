@@ -969,4 +969,570 @@ open class Teams: Service {
             nestedType: [String: AnyCodable].self
         )
     }
+    ///
+    /// List the domains a team claimed for single sign-on, with their verification
+    /// status and the TXT record that proves each one.
+    ///
+    /// - Parameters:
+    ///   - teamId: String
+    ///   - queries: [String] (optional)
+    ///   - total: Bool (optional)
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.SsoDomainList
+    ///
+    open func listSSODomains(
+        teamId: String,
+        queries: [String]? = nil,
+        total: Bool? = nil
+    ) async throws -> AppwriteModels.SsoDomainList {
+        if teamId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
+        }
+
+        let apiPath: String = "/teams/{teamId}/sso/domains"
+            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
+
+        let apiParams: [String: Any?] = [
+            "queries": queries,
+            "total": total,
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.SsoDomainList = { response in
+            return AppwriteModels.SsoDomainList.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "GET",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// Claim a domain for the team's single sign-on. Prove the team owns it by
+    /// adding the TXT record the response names (`recordName` holding
+    /// `recordValue`), then verify it with `updateSSODomainStatus`. The team's
+    /// identity providers sign in only emails on its verified domains.
+    ///
+    /// - Parameters:
+    ///   - teamId: String
+    ///   - domain: String
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.SsoDomain
+    ///
+    open func createSSODomain(
+        teamId: String,
+        domain: String
+    ) async throws -> AppwriteModels.SsoDomain {
+        if teamId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
+        }
+
+        let apiPath: String = "/teams/{teamId}/sso/domains"
+            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
+
+        let apiParams: [String: Any?] = [
+            "domain": domain
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.SsoDomain = { response in
+            return AppwriteModels.SsoDomain.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "POST",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// Get one of a team's SSO domains, with its verification status and the TXT
+    /// record that proves it.
+    ///
+    /// - Parameters:
+    ///   - teamId: String
+    ///   - domainId: String
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.SsoDomain
+    ///
+    open func getSSODomain(
+        teamId: String,
+        domainId: String
+    ) async throws -> AppwriteModels.SsoDomain {
+        if teamId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
+        }
+        if domainId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"domainId\"")
+        }
+
+        let apiPath: String = "/teams/{teamId}/sso/domains/{domainId}"
+            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
+            .replacingOccurrences(of: "{domainId}", with: try Client.encodePath(domainId))
+
+        let apiParams: [String: Any] = [:]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.SsoDomain = { response in
+            return AppwriteModels.SsoDomain.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "GET",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// Release one of a team's SSO domains. The team's identity providers stop
+    /// signing in emails on it; people who already joined stay members.
+    ///
+    /// - Parameters:
+    ///   - teamId: String
+    ///   - domainId: String
+    /// - Throws: Exception if the request fails
+    /// - Returns: Any
+    ///
+    open func deleteSSODomain(
+        teamId: String,
+        domainId: String
+    ) async throws -> Any {
+        if teamId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
+        }
+        if domainId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"domainId\"")
+        }
+
+        let apiPath: String = "/teams/{teamId}/sso/domains/{domainId}"
+            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
+            .replacingOccurrences(of: "{domainId}", with: try Client.encodePath(domainId))
+
+        let apiParams: [String: Any] = [:]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        return try await client.call(
+            method: "DELETE",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams
+        )
+    }
+    ///
+    /// Verify a team's SSO domain: checks the TXT record the domain names
+    /// (`recordName` holding `recordValue`), and marks the domain verified when it
+    /// is there.
+    ///
+    /// - Parameters:
+    ///   - teamId: String
+    ///   - domainId: String
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.SsoDomain
+    ///
+    open func updateSSODomainStatus(
+        teamId: String,
+        domainId: String
+    ) async throws -> AppwriteModels.SsoDomain {
+        if teamId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
+        }
+        if domainId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"domainId\"")
+        }
+
+        let apiPath: String = "/teams/{teamId}/sso/domains/{domainId}/status"
+            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
+            .replacingOccurrences(of: "{domainId}", with: try Client.encodePath(domainId))
+
+        let apiParams: [String: Any] = [:]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.SsoDomain = { response in
+            return AppwriteModels.SsoDomain.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "PATCH",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// List the team's identity providers for single sign-on. Client secrets are
+    /// never returned.
+    ///
+    /// - Parameters:
+    ///   - teamId: String
+    ///   - queries: [String] (optional)
+    ///   - total: Bool (optional)
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.SsoProviderList
+    ///
+    open func listSSOProviders(
+        teamId: String,
+        queries: [String]? = nil,
+        total: Bool? = nil
+    ) async throws -> AppwriteModels.SsoProviderList {
+        if teamId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
+        }
+
+        let apiPath: String = "/teams/{teamId}/sso/providers"
+            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
+
+        let apiParams: [String: Any?] = [
+            "queries": queries,
+            "total": total,
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.SsoProviderList = { response in
+            return AppwriteModels.SsoProviderList.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "GET",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// Connect an OpenID Connect identity provider to the team for single sign-on.
+    /// People with an email on one of the team's verified SSO domains sign in
+    /// through it and join the team with its roles. Pass the discovery URL; the
+    /// authorization, token and user info URLs override what it publishes. Only
+    /// team owners can connect identity providers.
+    ///
+    /// - Parameters:
+    ///   - teamId: String
+    ///   - name: String
+    ///   - roles: [String]
+    ///   - clientId: String
+    ///   - clientSecret: String
+    ///   - wellKnownURL: String (optional)
+    ///   - authorizationURL: String (optional)
+    ///   - tokenURL: String (optional)
+    ///   - userInfoURL: String (optional)
+    ///   - enabled: Bool (optional)
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.SsoProvider
+    ///
+    open func createOidcSsoProvider(
+        teamId: String,
+        name: String,
+        roles: [String],
+        clientId: String,
+        clientSecret: String,
+        wellKnownURL: String? = nil,
+        authorizationURL: String? = nil,
+        tokenURL: String? = nil,
+        userInfoURL: String? = nil,
+        enabled: Bool? = nil
+    ) async throws -> AppwriteModels.SsoProvider {
+        if teamId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
+        }
+
+        let apiPath: String = "/teams/{teamId}/sso/providers/oidc"
+            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
+
+        let apiParams: [String: Any?] = [
+            "name": name,
+            "roles": roles,
+            "clientId": clientId,
+            "clientSecret": clientSecret,
+            "wellKnownURL": wellKnownURL,
+            "authorizationURL": authorizationURL,
+            "tokenURL": tokenURL,
+            "userInfoURL": userInfoURL,
+            "enabled": enabled,
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.SsoProvider = { response in
+            return AppwriteModels.SsoProvider.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "POST",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// Update one of the team's OpenID Connect identity providers. Omit the client
+    /// secret to keep the stored one. Only team owners can change identity
+    /// providers.
+    ///
+    /// - Parameters:
+    ///   - teamId: String
+    ///   - providerId: String
+    ///   - name: String
+    ///   - roles: [String]
+    ///   - clientId: String
+    ///   - clientSecret: String (optional)
+    ///   - wellKnownURL: String (optional)
+    ///   - authorizationURL: String (optional)
+    ///   - tokenURL: String (optional)
+    ///   - userInfoURL: String (optional)
+    ///   - enabled: Bool (optional)
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.SsoProvider
+    ///
+    open func updateOidcSsoProvider(
+        teamId: String,
+        providerId: String,
+        name: String,
+        roles: [String],
+        clientId: String,
+        clientSecret: String? = nil,
+        wellKnownURL: String? = nil,
+        authorizationURL: String? = nil,
+        tokenURL: String? = nil,
+        userInfoURL: String? = nil,
+        enabled: Bool? = nil
+    ) async throws -> AppwriteModels.SsoProvider {
+        if teamId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
+        }
+        if providerId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"providerId\"")
+        }
+
+        let apiPath: String = "/teams/{teamId}/sso/providers/oidc/{providerId}"
+            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
+            .replacingOccurrences(of: "{providerId}", with: try Client.encodePath(providerId))
+
+        let apiParams: [String: Any?] = [
+            "name": name,
+            "roles": roles,
+            "clientId": clientId,
+            "clientSecret": clientSecret,
+            "wellKnownURL": wellKnownURL,
+            "authorizationURL": authorizationURL,
+            "tokenURL": tokenURL,
+            "userInfoURL": userInfoURL,
+            "enabled": enabled,
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.SsoProvider = { response in
+            return AppwriteModels.SsoProvider.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "PUT",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// Get one of the team's identity providers for single sign-on. The client
+    /// secret is never returned.
+    ///
+    /// - Parameters:
+    ///   - teamId: String
+    ///   - providerId: String
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.SsoProvider
+    ///
+    open func getSSOProvider(
+        teamId: String,
+        providerId: String
+    ) async throws -> AppwriteModels.SsoProvider {
+        if teamId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
+        }
+        if providerId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"providerId\"")
+        }
+
+        let apiPath: String = "/teams/{teamId}/sso/providers/{providerId}"
+            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
+            .replacingOccurrences(of: "{providerId}", with: try Client.encodePath(providerId))
+
+        let apiParams: [String: Any] = [:]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.SsoProvider = { response in
+            return AppwriteModels.SsoProvider.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "GET",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// Disconnect one of the team's identity providers. People who joined through
+    /// it stay members.
+    ///
+    /// - Parameters:
+    ///   - teamId: String
+    ///   - providerId: String
+    /// - Throws: Exception if the request fails
+    /// - Returns: Any
+    ///
+    open func deleteSSOProvider(
+        teamId: String,
+        providerId: String
+    ) async throws -> Any {
+        if teamId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
+        }
+        if providerId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"providerId\"")
+        }
+
+        let apiPath: String = "/teams/{teamId}/sso/providers/{providerId}"
+            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
+            .replacingOccurrences(of: "{providerId}", with: try Client.encodePath(providerId))
+
+        let apiParams: [String: Any] = [:]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        return try await client.call(
+            method: "DELETE",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams
+        )
+    }
+    ///
+    /// Require single sign-on for a team, or stop requiring it. While required,
+    /// members with an email on the team's verified domains can reach the team
+    /// only on a session from single sign-on. Owners are never required: they can
+    /// always sign in with any method, so a broken identity provider cannot lock
+    /// the team out. Requiring it needs a verified domain and an enabled identity
+    /// provider.
+    ///
+    /// - Parameters:
+    ///   - teamId: String
+    ///   - required: Bool
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.Team<T>
+    ///
+    open func updateSSORequired<T>(
+        teamId: String,
+        `required`: Bool,
+        nestedType: T.Type
+    ) async throws -> AppwriteModels.Team<T> {
+        if teamId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"teamId\"")
+        }
+
+        let apiPath: String = "/teams/{teamId}/sso/required"
+            .replacingOccurrences(of: "{teamId}", with: try Client.encodePath(teamId))
+
+        let apiParams: [String: Any?] = [
+            "required": `required`
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.Team<T> = { response in
+            return AppwriteModels.Team.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "PATCH",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+
+    ///
+    /// Require single sign-on for a team, or stop requiring it. While required,
+    /// members with an email on the team's verified domains can reach the team
+    /// only on a session from single sign-on. Owners are never required: they can
+    /// always sign in with any method, so a broken identity provider cannot lock
+    /// the team out. Requiring it needs a verified domain and an enabled identity
+    /// provider.
+    ///
+    /// - Parameters:
+    ///   - teamId: String
+    ///   - required: Bool
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.Team<T>
+    ///
+    open func updateSSORequired(
+        teamId: String,
+        `required`: Bool
+    ) async throws -> AppwriteModels.Team<[String: AnyCodable]> {
+        return try await updateSSORequired(
+            teamId: teamId,
+            `required`: `required`,
+            nestedType: [String: AnyCodable].self
+        )
+    }
 }

@@ -9,7 +9,8 @@ let client = Client()
 let locale = Locale(client)
 
 let currencyList = try await locale.listCurrencies(
-    total: false // optional
+    total: false, // optional
+    queries: [] // optional
 )
 
 ```

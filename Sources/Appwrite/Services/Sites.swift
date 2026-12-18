@@ -78,6 +78,9 @@ open class Sites: Service {
     ///   - deploymentRetention: Int (optional)
     ///   - scopes: [AppwriteEnums.ProjectKeyScopes] (optional)
     ///   - description: String (optional)
+    ///   - providerComments: Bool (optional)
+    ///   - providerDeployments: Bool (optional)
+    ///   - providerStatuses: Bool (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.Site
     ///
@@ -106,7 +109,10 @@ open class Sites: Service {
         runtimeSpecification: String? = nil,
         deploymentRetention: Int? = nil,
         scopes: [AppwriteEnums.ProjectKeyScopes]? = nil,
-        description: String? = nil
+        description: String? = nil,
+        providerComments: Bool? = nil,
+        providerDeployments: Bool? = nil,
+        providerStatuses: Bool? = nil
     ) async throws -> AppwriteModels.Site {
         let apiPath: String = "/sites"
 
@@ -136,6 +142,9 @@ open class Sites: Service {
             "deploymentRetention": deploymentRetention,
             "scopes": scopes?.map { $0.rawValue },
             "description": description,
+            "providerComments": providerComments,
+            "providerDeployments": providerDeployments,
+            "providerStatuses": providerStatuses,
         ]
 
         let apiHeaders: [String: String] = [
@@ -162,16 +171,19 @@ open class Sites: Service {
     ///
     /// - Parameters:
     ///   - total: Bool (optional)
+    ///   - queries: [String] (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.FrameworkList
     ///
     open func listFrameworks(
-        total: Bool? = nil
+        total: Bool? = nil,
+        queries: [String]? = nil
     ) async throws -> AppwriteModels.FrameworkList {
         let apiPath: String = "/sites/frameworks"
 
         let apiParams: [String: Any?] = [
-            "total": total
+            "total": total,
+            "queries": queries,
         ]
 
         let apiHeaders: [String: String] = [
@@ -294,6 +306,9 @@ open class Sites: Service {
     ///   - deploymentRetention: Int (optional)
     ///   - scopes: [AppwriteEnums.ProjectKeyScopes] (optional)
     ///   - description: String (optional)
+    ///   - providerComments: Bool (optional)
+    ///   - providerDeployments: Bool (optional)
+    ///   - providerStatuses: Bool (optional)
     /// - Throws: Exception if the request fails
     /// - Returns: AppwriteModels.Site
     ///
@@ -322,7 +337,10 @@ open class Sites: Service {
         runtimeSpecification: String? = nil,
         deploymentRetention: Int? = nil,
         scopes: [AppwriteEnums.ProjectKeyScopes]? = nil,
-        description: String? = nil
+        description: String? = nil,
+        providerComments: Bool? = nil,
+        providerDeployments: Bool? = nil,
+        providerStatuses: Bool? = nil
     ) async throws -> AppwriteModels.Site {
         if siteId.isEmpty {
             throw AppwriteError(message: "Missing required parameter: \"siteId\"")
@@ -356,6 +374,9 @@ open class Sites: Service {
             "deploymentRetention": deploymentRetention,
             "scopes": scopes?.map { $0.rawValue },
             "description": description,
+            "providerComments": providerComments,
+            "providerDeployments": providerDeployments,
+            "providerStatuses": providerStatuses,
         ]
 
         let apiHeaders: [String: String] = [

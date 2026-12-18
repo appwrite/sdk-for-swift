@@ -34,6 +34,9 @@ open class Site: Codable {
         case providerBranch = "providerBranch"
         case providerRootDirectory = "providerRootDirectory"
         case providerSilentMode = "providerSilentMode"
+        case providerComments = "providerComments"
+        case providerDeployments = "providerDeployments"
+        case providerStatuses = "providerStatuses"
         case providerBranches = "providerBranches"
         case providerPaths = "providerPaths"
         case buildSpecification = "buildSpecification"
@@ -103,6 +106,12 @@ open class Site: Codable {
     public let providerRootDirectory: String
     /// Is VCS (Version Control System) connection is in silent mode? When in silence mode, no comments will be posted on the repository pull or merge requests
     public let providerSilentMode: Bool
+    /// Whether a build summary is posted on pull requests. Commit statuses are still reported when disabled.
+    public let providerComments: Bool
+    /// Whether pushes that match the branch and path rules are deployed automatically.
+    public let providerDeployments: Bool
+    /// Whether the build status is reported on each commit.
+    public let providerStatuses: Bool
     /// List of branch name patterns that trigger automatic deployments. Supports glob wildcards. Empty list deploys on all branches.
     public let providerBranches: [String]
     /// List of file path patterns that trigger automatic deployments. Supports glob wildcards. Empty list deploys on all file changes.
@@ -152,6 +161,9 @@ open class Site: Codable {
         providerBranch: String,
         providerRootDirectory: String,
         providerSilentMode: Bool,
+        providerComments: Bool,
+        providerDeployments: Bool,
+        providerStatuses: Bool,
         providerBranches: [String],
         providerPaths: [String],
         buildSpecification: String,
@@ -191,6 +203,9 @@ open class Site: Codable {
         self.providerBranch = providerBranch
         self.providerRootDirectory = providerRootDirectory
         self.providerSilentMode = providerSilentMode
+        self.providerComments = providerComments
+        self.providerDeployments = providerDeployments
+        self.providerStatuses = providerStatuses
         self.providerBranches = providerBranches
         self.providerPaths = providerPaths
         self.buildSpecification = buildSpecification
@@ -234,6 +249,9 @@ open class Site: Codable {
         self.providerBranch = try container.contains(.providerBranch) ? container.decode(String.self, forKey: .providerBranch) : ""
         self.providerRootDirectory = try container.contains(.providerRootDirectory) ? container.decode(String.self, forKey: .providerRootDirectory) : ""
         self.providerSilentMode = try container.contains(.providerSilentMode) ? container.decode(Bool.self, forKey: .providerSilentMode) : false
+        self.providerComments = try container.contains(.providerComments) ? container.decode(Bool.self, forKey: .providerComments) : true
+        self.providerDeployments = try container.contains(.providerDeployments) ? container.decode(Bool.self, forKey: .providerDeployments) : true
+        self.providerStatuses = try container.contains(.providerStatuses) ? container.decode(Bool.self, forKey: .providerStatuses) : true
         self.providerBranches = try container.contains(.providerBranches) ? container.decode([String].self, forKey: .providerBranches) : []
         self.providerPaths = try container.contains(.providerPaths) ? container.decode([String].self, forKey: .providerPaths) : []
         self.buildSpecification = try container.contains(.buildSpecification) ? container.decode(String.self, forKey: .buildSpecification) : "s-1vcpu-512mb"
@@ -277,6 +295,9 @@ open class Site: Codable {
         try container.encode(providerBranch, forKey: .providerBranch)
         try container.encode(providerRootDirectory, forKey: .providerRootDirectory)
         try container.encode(providerSilentMode, forKey: .providerSilentMode)
+        try container.encode(providerComments, forKey: .providerComments)
+        try container.encode(providerDeployments, forKey: .providerDeployments)
+        try container.encode(providerStatuses, forKey: .providerStatuses)
         try container.encode(providerBranches, forKey: .providerBranches)
         try container.encode(providerPaths, forKey: .providerPaths)
         try container.encode(buildSpecification, forKey: .buildSpecification)
@@ -319,6 +340,9 @@ open class Site: Codable {
             "providerBranch": providerBranch as Any,
             "providerRootDirectory": providerRootDirectory as Any,
             "providerSilentMode": providerSilentMode as Any,
+            "providerComments": providerComments as Any,
+            "providerDeployments": providerDeployments as Any,
+            "providerStatuses": providerStatuses as Any,
             "providerBranches": providerBranches as Any,
             "providerPaths": providerPaths as Any,
             "buildSpecification": buildSpecification as Any,
@@ -362,6 +386,9 @@ open class Site: Codable {
             "providerBranch": "",
             "providerRootDirectory": "",
             "providerSilentMode": false,
+            "providerComments": true,
+            "providerDeployments": true,
+            "providerStatuses": true,
             "providerBranches": [Any](),
             "providerPaths": [Any](),
             "buildSpecification": "s-1vcpu-512mb",
@@ -402,6 +429,9 @@ open class Site: Codable {
             providerBranch: map["providerBranch"] as! String,
             providerRootDirectory: map["providerRootDirectory"] as! String,
             providerSilentMode: map["providerSilentMode"] as! Bool,
+            providerComments: map["providerComments"] as! Bool,
+            providerDeployments: map["providerDeployments"] as! Bool,
+            providerStatuses: map["providerStatuses"] as! Bool,
             providerBranches: map["providerBranches"] as! [String],
             providerPaths: map["providerPaths"] as! [String],
             buildSpecification: map["buildSpecification"] as! String,

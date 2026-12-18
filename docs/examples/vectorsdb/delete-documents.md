@@ -12,7 +12,7 @@ let documentList = try await vectorsDB.deleteDocuments(
     databaseId: "<DATABASE_ID>",
     collectionId: "<COLLECTION_ID>",
     queries: [
-        "{\"method\":\"equal\", \"attribute\":\"$id\", \"values\":[\"<DOCUMENT_ID>\"]}"
+        Query.equal("$id", value: "<DOCUMENT_ID>")
     ], // optional
     transactionId: "<TRANSACTION_ID>" // optional
 )

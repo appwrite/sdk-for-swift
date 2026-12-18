@@ -1473,6 +1473,47 @@ open class Project: Service {
         )
     }
     ///
+    /// Update the project OAuth2 Bird configuration.
+    ///
+    /// - Parameters:
+    ///   - clientId: String (optional)
+    ///   - clientSecret: String (optional)
+    ///   - enabled: Bool (optional)
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.OAuth2Bird
+    ///
+    open func updateOAuth2Bird(
+        clientId: String? = nil,
+        clientSecret: String? = nil,
+        enabled: Bool? = nil
+    ) async throws -> AppwriteModels.OAuth2Bird {
+        let apiPath: String = "/project/oauth2/bird"
+
+        let apiParams: [String: Any?] = [
+            "clientId": clientId,
+            "clientSecret": clientSecret,
+            "enabled": enabled,
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.OAuth2Bird = { response in
+            return AppwriteModels.OAuth2Bird.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "PATCH",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
     /// Update the project OAuth2 Bitbucket configuration.
     ///
     /// - Parameters:
@@ -1585,6 +1626,50 @@ open class Project: Service {
 
         let converter: (Any) throws -> AppwriteModels.OAuth2Box = { response in
             return AppwriteModels.OAuth2Box.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "PATCH",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// Update the project OAuth2 Clerk configuration.
+    ///
+    /// - Parameters:
+    ///   - clientId: String (optional)
+    ///   - clientSecret: String (optional)
+    ///   - endpoint: String (optional)
+    ///   - enabled: Bool (optional)
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.OAuth2Clerk
+    ///
+    open func updateOAuth2Clerk(
+        clientId: String? = nil,
+        clientSecret: String? = nil,
+        endpoint: String? = nil,
+        enabled: Bool? = nil
+    ) async throws -> AppwriteModels.OAuth2Clerk {
+        let apiPath: String = "/project/oauth2/clerk"
+
+        let apiParams: [String: Any?] = [
+            "clientId": clientId,
+            "clientSecret": clientSecret,
+            "endpoint": endpoint,
+            "enabled": enabled,
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.OAuth2Clerk = { response in
+            return AppwriteModels.OAuth2Clerk.from(map: response as! [String: Any])
         }
 
         return try await client.call(
@@ -3261,6 +3346,47 @@ open class Project: Service {
         )
     }
     ///
+    /// Update the project OAuth2 Supabase configuration.
+    ///
+    /// - Parameters:
+    ///   - clientId: String (optional)
+    ///   - clientSecret: String (optional)
+    ///   - enabled: Bool (optional)
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.OAuth2Supabase
+    ///
+    open func updateOAuth2Supabase(
+        clientId: String? = nil,
+        clientSecret: String? = nil,
+        enabled: Bool? = nil
+    ) async throws -> AppwriteModels.OAuth2Supabase {
+        let apiPath: String = "/project/oauth2/supabase"
+
+        let apiParams: [String: Any?] = [
+            "clientId": clientId,
+            "clientSecret": clientSecret,
+            "enabled": enabled,
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.OAuth2Supabase = { response in
+            return AppwriteModels.OAuth2Supabase.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "PATCH",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
     /// Update the project OAuth2 TikTok configuration.
     ///
     /// - Parameters:
@@ -4035,6 +4161,12 @@ open class Project: Service {
             if String(describing: responseMap["$id"] ?? "") == "netlify" {
                 return AppwriteModels.OAuth2Netlify.from(map: responseMap)
             }
+            if String(describing: responseMap["$id"] ?? "") == "clerk" {
+                return AppwriteModels.OAuth2Clerk.from(map: responseMap)
+            }
+            if String(describing: responseMap["$id"] ?? "") == "supabase" {
+                return AppwriteModels.OAuth2Supabase.from(map: responseMap)
+            }
             if String(describing: responseMap["$id"] ?? "") == "railway" {
                 return AppwriteModels.OAuth2Railway.from(map: responseMap)
             }
@@ -4061,6 +4193,9 @@ open class Project: Service {
             }
             if String(describing: responseMap["$id"] ?? "") == "resend" {
                 return AppwriteModels.OAuth2Resend.from(map: responseMap)
+            }
+            if String(describing: responseMap["$id"] ?? "") == "bird" {
+                return AppwriteModels.OAuth2Bird.from(map: responseMap)
             }
             if String(describing: responseMap["$id"] ?? "") == "cloudflare" {
                 return AppwriteModels.OAuth2Cloudflare.from(map: responseMap)
@@ -4180,8 +4315,8 @@ open class Project: Service {
         )
     }
     ///
-    /// Get a list of all platforms in the project. This endpoint returns an array
-    /// of all platforms and their configurations.
+    /// List the platforms and their configurations for the current project. A
+    /// platform ID missing from this list may still be in use by another project.
     ///
     /// - Parameters:
     ///   - queries: [String] (optional)
@@ -6152,6 +6287,9 @@ open class Project: Service {
             }
             if String(describing: responseMap["$id"] ?? "") == "account-devices" {
                 return AppwriteModels.PolicyAccountDevices.from(map: responseMap)
+            }
+            if String(describing: responseMap["$id"] ?? "") == "ai-data" {
+                return AppwriteModels.PolicyAiData.from(map: responseMap)
             }
             throw AppwriteError(message: "Unable to match response to any expected response model")
         }

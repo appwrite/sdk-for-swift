@@ -10,6 +10,7 @@ open class AdditionalResource: Codable {
         case currency = "currency"
         case price = "price"
         case value = "value"
+        case multiplier = "multiplier"
         case invoiceDesc = "invoiceDesc"
     }
 
@@ -23,6 +24,8 @@ open class AdditionalResource: Codable {
     public let price: Double
     /// Resource value
     public let value: Int
+    /// Number of base units in one billed unit, such as bytes in a GB. Set only for resources measured in a smaller unit than they are billed in.
+    public let multiplier: Int?
     /// Description on invoice
     public let invoiceDesc: String
 
@@ -32,6 +35,7 @@ open class AdditionalResource: Codable {
         currency: String,
         price: Double,
         value: Int,
+        multiplier: Int?,
         invoiceDesc: String
     ) {
         self.name = name
@@ -39,6 +43,7 @@ open class AdditionalResource: Codable {
         self.currency = currency
         self.price = price
         self.value = value
+        self.multiplier = multiplier
         self.invoiceDesc = invoiceDesc
     }
 
@@ -50,6 +55,7 @@ open class AdditionalResource: Codable {
         self.currency = try container.contains(.currency) ? container.decode(String.self, forKey: .currency) : ""
         self.price = try container.contains(.price) ? container.decode(Double.self, forKey: .price) : 0
         self.value = try container.contains(.value) ? container.decode(Int.self, forKey: .value) : 0
+        self.multiplier = try container.decodeIfPresent(Int.self, forKey: .multiplier)
         self.invoiceDesc = try container.contains(.invoiceDesc) ? container.decode(String.self, forKey: .invoiceDesc) : ""
     }
 
@@ -61,6 +67,7 @@ open class AdditionalResource: Codable {
         try container.encode(currency, forKey: .currency)
         try container.encode(price, forKey: .price)
         try container.encode(value, forKey: .value)
+        try container.encodeIfPresent(multiplier, forKey: .multiplier)
         try container.encode(invoiceDesc, forKey: .invoiceDesc)
     }
 
@@ -71,6 +78,7 @@ open class AdditionalResource: Codable {
             "currency": currency as Any,
             "price": price as Any,
             "value": value as Any,
+            "multiplier": multiplier as Any,
             "invoiceDesc": invoiceDesc as Any,
         ]
     }
@@ -92,6 +100,7 @@ open class AdditionalResource: Codable {
             currency: map["currency"] as! String,
             price: map["price"] as! Double,
             value: map["value"] as! Int,
+            multiplier: map["multiplier"] as? Int,
             invoiceDesc: map["invoiceDesc"] as! String
         )
     }

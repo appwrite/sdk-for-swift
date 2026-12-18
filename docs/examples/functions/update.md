@@ -36,6 +36,10 @@ let function = try await functions.update(
     deploymentRetention: 0, // optional
     interval: 0, // optional
     description: "<DESCRIPTION>", // optional
+    providerComments: false, // optional
+    providerDeployments: false, // optional
+    providerStatuses: false, // optional
+    framework: nil, // optional
     emailEnabled: false // optional
 )
 

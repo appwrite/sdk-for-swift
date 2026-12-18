@@ -16,6 +16,7 @@ open class BillingPlan: Codable {
         case storage = "storage"
         case imageTransformations = "imageTransformations"
         case screenshotsGenerated = "screenshotsGenerated"
+        case reviewCredits = "reviewCredits"
         case members = "members"
         case webhooks = "webhooks"
         case wafRules = "wafRules"
@@ -44,12 +45,22 @@ open class BillingPlan: Codable {
         case topics = "topics"
         case authPhone = "authPhone"
         case domains = "domains"
+        case analyticsProperties = "analyticsProperties"
         case activityLogs = "activityLogs"
         case usageLogs = "usageLogs"
         case usageLogsIntervals = "usageLogsIntervals"
         case usageAggregateOnlyMetrics = "usageAggregateOnlyMetrics"
         case projectInactivityDays = "projectInactivityDays"
         case alertLimit = "alertLimit"
+        case monitors = "monitors"
+        case probes = "probes"
+        case monitorsAllowProbes = "monitorsAllowProbes"
+        case alertInterval = "alertInterval"
+        case probeInterval = "probeInterval"
+        case escalations = "escalations"
+        case escalationSteps = "escalationSteps"
+        case escalationRepeat = "escalationRepeat"
+        case alertRetention = "alertRetention"
         case usage = "usage"
         case addons = "addons"
         case budgetCapEnabled = "budgetCapEnabled"
@@ -66,6 +77,7 @@ open class BillingPlan: Codable {
         case supportsOrganizationRoles = "supportsOrganizationRoles"
         case supportsCredits = "supportsCredits"
         case supportsDedicatedDatabases = "supportsDedicatedDatabases"
+        case supportsAI = "supportsAI"
         case supportsDisposableEmailValidation = "supportsDisposableEmailValidation"
         case supportsCanonicalEmailValidation = "supportsCanonicalEmailValidation"
         case supportsFreeEmailValidation = "supportsFreeEmailValidation"
@@ -107,6 +119,8 @@ open class BillingPlan: Codable {
     public let imageTransformations: Int
     /// Screenshots generated
     public let screenshotsGenerated: Int
+    /// Code review credits included per month
+    public let reviewCredits: Int
     /// Members
     public let members: Int?
     /// Webhooks
@@ -163,6 +177,8 @@ open class BillingPlan: Codable {
     public let authPhone: Int
     /// Custom domains
     public let domains: Int
+    /// Analytics properties per project. 0 means unlimited.
+    public let analyticsProperties: Int
     /// Activity log days
     public let activityLogs: Int?
     /// Usage history days
@@ -175,6 +191,24 @@ open class BillingPlan: Codable {
     public let projectInactivityDays: Int
     /// Alert threshold percentage
     public let alertLimit: Int
+    /// Maximum usage monitors per project. 0 means unlimited.
+    public let monitors: Int
+    /// Maximum synthetic checks (HTTP, DNS, TCP and SMTP monitors) per organization. 0 means unlimited; checks past the included ones are billed through the probes addon.
+    public let probes: Int
+    /// Does the plan allow synthetic checks (HTTP, DNS, TCP and SMTP monitors) or only usage and budget monitors.
+    public let monitorsAllowProbes: Bool
+    /// Seconds between usage monitor evaluations.
+    public let alertInterval: Int
+    /// Shortest seconds between two checks of a synthetic check. 0 means the plan sets no minimum.
+    public let probeInterval: Int
+    /// Maximum escalations per organization. 0 means unlimited.
+    public let escalations: Int
+    /// Maximum steps per escalation. 0 means unlimited.
+    public let escalationSteps: Int
+    /// Most times an escalation&#039;s steps run again. Null when the plan does not cap repeats.
+    public let escalationRepeat: Int?
+    /// Days resolved alerts are kept. 0 means they are kept indefinitely.
+    public let alertRetention: Int
     /// Additional resources. Null when the plan does not support usage billing.
     public let usage: UsageBillingPlan?
     /// Addons
@@ -207,6 +241,8 @@ open class BillingPlan: Codable {
     public let supportsCredits: Bool
     /// Does plan support dedicated databases.
     public let supportsDedicatedDatabases: Bool
+    /// Does plan support the AI service.
+    public let supportsAI: Bool
     /// Does plan support blocking disposable email addresses.
     public let supportsDisposableEmailValidation: Bool
     /// Does plan support requiring canonical email addresses.
@@ -257,6 +293,7 @@ open class BillingPlan: Codable {
         storage: Int,
         imageTransformations: Int,
         screenshotsGenerated: Int,
+        reviewCredits: Int,
         members: Int?,
         webhooks: Int,
         wafRules: Int,
@@ -285,12 +322,22 @@ open class BillingPlan: Codable {
         topics: Int,
         authPhone: Int,
         domains: Int,
+        analyticsProperties: Int,
         activityLogs: Int?,
         usageLogs: Int,
         usageLogsIntervals: [String]?,
         usageAggregateOnlyMetrics: [String]?,
         projectInactivityDays: Int,
         alertLimit: Int,
+        monitors: Int,
+        probes: Int,
+        monitorsAllowProbes: Bool,
+        alertInterval: Int,
+        probeInterval: Int,
+        escalations: Int,
+        escalationSteps: Int,
+        escalationRepeat: Int?,
+        alertRetention: Int,
         usage: UsageBillingPlan?,
         addons: BillingPlanAddon,
         budgetCapEnabled: Bool,
@@ -307,6 +354,7 @@ open class BillingPlan: Codable {
         supportsOrganizationRoles: Bool,
         supportsCredits: Bool,
         supportsDedicatedDatabases: Bool,
+        supportsAI: Bool,
         supportsDisposableEmailValidation: Bool,
         supportsCanonicalEmailValidation: Bool,
         supportsFreeEmailValidation: Bool,
@@ -337,6 +385,7 @@ open class BillingPlan: Codable {
         self.storage = storage
         self.imageTransformations = imageTransformations
         self.screenshotsGenerated = screenshotsGenerated
+        self.reviewCredits = reviewCredits
         self.members = members
         self.webhooks = webhooks
         self.wafRules = wafRules
@@ -365,12 +414,22 @@ open class BillingPlan: Codable {
         self.topics = topics
         self.authPhone = authPhone
         self.domains = domains
+        self.analyticsProperties = analyticsProperties
         self.activityLogs = activityLogs
         self.usageLogs = usageLogs
         self.usageLogsIntervals = usageLogsIntervals
         self.usageAggregateOnlyMetrics = usageAggregateOnlyMetrics
         self.projectInactivityDays = projectInactivityDays
         self.alertLimit = alertLimit
+        self.monitors = monitors
+        self.probes = probes
+        self.monitorsAllowProbes = monitorsAllowProbes
+        self.alertInterval = alertInterval
+        self.probeInterval = probeInterval
+        self.escalations = escalations
+        self.escalationSteps = escalationSteps
+        self.escalationRepeat = escalationRepeat
+        self.alertRetention = alertRetention
         self.usage = usage
         self.addons = addons
         self.budgetCapEnabled = budgetCapEnabled
@@ -387,6 +446,7 @@ open class BillingPlan: Codable {
         self.supportsOrganizationRoles = supportsOrganizationRoles
         self.supportsCredits = supportsCredits
         self.supportsDedicatedDatabases = supportsDedicatedDatabases
+        self.supportsAI = supportsAI
         self.supportsDisposableEmailValidation = supportsDisposableEmailValidation
         self.supportsCanonicalEmailValidation = supportsCanonicalEmailValidation
         self.supportsFreeEmailValidation = supportsFreeEmailValidation
@@ -421,6 +481,7 @@ open class BillingPlan: Codable {
         self.storage = try container.contains(.storage) ? container.decode(Int.self, forKey: .storage) : 0
         self.imageTransformations = try container.contains(.imageTransformations) ? container.decode(Int.self, forKey: .imageTransformations) : 0
         self.screenshotsGenerated = try container.contains(.screenshotsGenerated) ? container.decode(Int.self, forKey: .screenshotsGenerated) : 0
+        self.reviewCredits = try container.contains(.reviewCredits) ? container.decode(Int.self, forKey: .reviewCredits) : 0
         self.members = try container.decodeIfPresent(Int.self, forKey: .members)
         self.webhooks = try container.contains(.webhooks) ? container.decode(Int.self, forKey: .webhooks) : 0
         self.wafRules = try container.contains(.wafRules) ? container.decode(Int.self, forKey: .wafRules) : 0
@@ -449,12 +510,22 @@ open class BillingPlan: Codable {
         self.topics = try container.contains(.topics) ? container.decode(Int.self, forKey: .topics) : 0
         self.authPhone = try container.contains(.authPhone) ? container.decode(Int.self, forKey: .authPhone) : 0
         self.domains = try container.contains(.domains) ? container.decode(Int.self, forKey: .domains) : 0
+        self.analyticsProperties = try container.contains(.analyticsProperties) ? container.decode(Int.self, forKey: .analyticsProperties) : 0
         self.activityLogs = try container.decodeIfPresent(Int.self, forKey: .activityLogs)
         self.usageLogs = try container.contains(.usageLogs) ? container.decode(Int.self, forKey: .usageLogs) : 0
         self.usageLogsIntervals = try container.decodeIfPresent([String].self, forKey: .usageLogsIntervals)
         self.usageAggregateOnlyMetrics = try container.decodeIfPresent([String].self, forKey: .usageAggregateOnlyMetrics)
         self.projectInactivityDays = try container.contains(.projectInactivityDays) ? container.decode(Int.self, forKey: .projectInactivityDays) : 0
         self.alertLimit = try container.contains(.alertLimit) ? container.decode(Int.self, forKey: .alertLimit) : 80
+        self.monitors = try container.contains(.monitors) ? container.decode(Int.self, forKey: .monitors) : 0
+        self.probes = try container.contains(.probes) ? container.decode(Int.self, forKey: .probes) : 0
+        self.monitorsAllowProbes = try container.contains(.monitorsAllowProbes) ? container.decode(Bool.self, forKey: .monitorsAllowProbes) : true
+        self.alertInterval = try container.contains(.alertInterval) ? container.decode(Int.self, forKey: .alertInterval) : 0
+        self.probeInterval = try container.contains(.probeInterval) ? container.decode(Int.self, forKey: .probeInterval) : 0
+        self.escalations = try container.contains(.escalations) ? container.decode(Int.self, forKey: .escalations) : 0
+        self.escalationSteps = try container.contains(.escalationSteps) ? container.decode(Int.self, forKey: .escalationSteps) : 0
+        self.escalationRepeat = try container.decodeIfPresent(Int.self, forKey: .escalationRepeat)
+        self.alertRetention = try container.contains(.alertRetention) ? container.decode(Int.self, forKey: .alertRetention) : 0
         self.usage = try container.decodeIfPresent(UsageBillingPlan.self, forKey: .usage)
         self.addons = try container.decode(BillingPlanAddon.self, forKey: .addons)
         self.budgetCapEnabled = try container.contains(.budgetCapEnabled) ? container.decode(Bool.self, forKey: .budgetCapEnabled) : false
@@ -471,6 +542,7 @@ open class BillingPlan: Codable {
         self.supportsOrganizationRoles = try container.contains(.supportsOrganizationRoles) ? container.decode(Bool.self, forKey: .supportsOrganizationRoles) : true
         self.supportsCredits = try container.contains(.supportsCredits) ? container.decode(Bool.self, forKey: .supportsCredits) : false
         self.supportsDedicatedDatabases = try container.contains(.supportsDedicatedDatabases) ? container.decode(Bool.self, forKey: .supportsDedicatedDatabases) : false
+        self.supportsAI = try container.contains(.supportsAI) ? container.decode(Bool.self, forKey: .supportsAI) : false
         self.supportsDisposableEmailValidation = try container.contains(.supportsDisposableEmailValidation) ? container.decode(Bool.self, forKey: .supportsDisposableEmailValidation) : false
         self.supportsCanonicalEmailValidation = try container.contains(.supportsCanonicalEmailValidation) ? container.decode(Bool.self, forKey: .supportsCanonicalEmailValidation) : false
         self.supportsFreeEmailValidation = try container.contains(.supportsFreeEmailValidation) ? container.decode(Bool.self, forKey: .supportsFreeEmailValidation) : false
@@ -505,6 +577,7 @@ open class BillingPlan: Codable {
         try container.encode(storage, forKey: .storage)
         try container.encode(imageTransformations, forKey: .imageTransformations)
         try container.encode(screenshotsGenerated, forKey: .screenshotsGenerated)
+        try container.encode(reviewCredits, forKey: .reviewCredits)
         try container.encodeIfPresent(members, forKey: .members)
         try container.encode(webhooks, forKey: .webhooks)
         try container.encode(wafRules, forKey: .wafRules)
@@ -533,12 +606,22 @@ open class BillingPlan: Codable {
         try container.encode(topics, forKey: .topics)
         try container.encode(authPhone, forKey: .authPhone)
         try container.encode(domains, forKey: .domains)
+        try container.encode(analyticsProperties, forKey: .analyticsProperties)
         try container.encodeIfPresent(activityLogs, forKey: .activityLogs)
         try container.encode(usageLogs, forKey: .usageLogs)
         try container.encodeIfPresent(usageLogsIntervals, forKey: .usageLogsIntervals)
         try container.encodeIfPresent(usageAggregateOnlyMetrics, forKey: .usageAggregateOnlyMetrics)
         try container.encode(projectInactivityDays, forKey: .projectInactivityDays)
         try container.encode(alertLimit, forKey: .alertLimit)
+        try container.encode(monitors, forKey: .monitors)
+        try container.encode(probes, forKey: .probes)
+        try container.encode(monitorsAllowProbes, forKey: .monitorsAllowProbes)
+        try container.encode(alertInterval, forKey: .alertInterval)
+        try container.encode(probeInterval, forKey: .probeInterval)
+        try container.encode(escalations, forKey: .escalations)
+        try container.encode(escalationSteps, forKey: .escalationSteps)
+        try container.encodeIfPresent(escalationRepeat, forKey: .escalationRepeat)
+        try container.encode(alertRetention, forKey: .alertRetention)
         try container.encodeIfPresent(usage, forKey: .usage)
         try container.encode(addons, forKey: .addons)
         try container.encode(budgetCapEnabled, forKey: .budgetCapEnabled)
@@ -555,6 +638,7 @@ open class BillingPlan: Codable {
         try container.encode(supportsOrganizationRoles, forKey: .supportsOrganizationRoles)
         try container.encode(supportsCredits, forKey: .supportsCredits)
         try container.encode(supportsDedicatedDatabases, forKey: .supportsDedicatedDatabases)
+        try container.encode(supportsAI, forKey: .supportsAI)
         try container.encode(supportsDisposableEmailValidation, forKey: .supportsDisposableEmailValidation)
         try container.encode(supportsCanonicalEmailValidation, forKey: .supportsCanonicalEmailValidation)
         try container.encode(supportsFreeEmailValidation, forKey: .supportsFreeEmailValidation)
@@ -588,6 +672,7 @@ open class BillingPlan: Codable {
             "storage": storage as Any,
             "imageTransformations": imageTransformations as Any,
             "screenshotsGenerated": screenshotsGenerated as Any,
+            "reviewCredits": reviewCredits as Any,
             "members": members as Any,
             "webhooks": webhooks as Any,
             "wafRules": wafRules as Any,
@@ -616,12 +701,22 @@ open class BillingPlan: Codable {
             "topics": topics as Any,
             "authPhone": authPhone as Any,
             "domains": domains as Any,
+            "analyticsProperties": analyticsProperties as Any,
             "activityLogs": activityLogs as Any,
             "usageLogs": usageLogs as Any,
             "usageLogsIntervals": usageLogsIntervals as Any,
             "usageAggregateOnlyMetrics": usageAggregateOnlyMetrics as Any,
             "projectInactivityDays": projectInactivityDays as Any,
             "alertLimit": alertLimit as Any,
+            "monitors": monitors as Any,
+            "probes": probes as Any,
+            "monitorsAllowProbes": monitorsAllowProbes as Any,
+            "alertInterval": alertInterval as Any,
+            "probeInterval": probeInterval as Any,
+            "escalations": escalations as Any,
+            "escalationSteps": escalationSteps as Any,
+            "escalationRepeat": escalationRepeat as Any,
+            "alertRetention": alertRetention as Any,
             "usage": usage?.toMap() as Any,
             "addons": addons.toMap() as Any,
             "budgetCapEnabled": budgetCapEnabled as Any,
@@ -638,6 +733,7 @@ open class BillingPlan: Codable {
             "supportsOrganizationRoles": supportsOrganizationRoles as Any,
             "supportsCredits": supportsCredits as Any,
             "supportsDedicatedDatabases": supportsDedicatedDatabases as Any,
+            "supportsAI": supportsAI as Any,
             "supportsDisposableEmailValidation": supportsDisposableEmailValidation as Any,
             "supportsCanonicalEmailValidation": supportsCanonicalEmailValidation as Any,
             "supportsFreeEmailValidation": supportsFreeEmailValidation as Any,
@@ -672,6 +768,7 @@ open class BillingPlan: Codable {
             "storage": 0,
             "imageTransformations": 0,
             "screenshotsGenerated": 0,
+            "reviewCredits": 0,
             "webhooks": 0,
             "wafRules": 0,
             "environments": 0,
@@ -696,9 +793,18 @@ open class BillingPlan: Codable {
             "topics": 0,
             "authPhone": 0,
             "domains": 0,
+            "analyticsProperties": 0,
             "usageLogs": 0,
             "projectInactivityDays": 0,
             "alertLimit": 80,
+            "monitors": 0,
+            "probes": 0,
+            "monitorsAllowProbes": true,
+            "alertInterval": 0,
+            "probeInterval": 0,
+            "escalations": 0,
+            "escalationSteps": 0,
+            "alertRetention": 0,
             "budgetCapEnabled": false,
             "customSmtp": false,
             "emailBranding": false,
@@ -712,6 +818,7 @@ open class BillingPlan: Codable {
             "supportsOrganizationRoles": true,
             "supportsCredits": false,
             "supportsDedicatedDatabases": false,
+            "supportsAI": false,
             "supportsDisposableEmailValidation": false,
             "supportsCanonicalEmailValidation": false,
             "supportsFreeEmailValidation": false,
@@ -738,6 +845,7 @@ open class BillingPlan: Codable {
             storage: map["storage"] as! Int,
             imageTransformations: map["imageTransformations"] as! Int,
             screenshotsGenerated: map["screenshotsGenerated"] as! Int,
+            reviewCredits: map["reviewCredits"] as! Int,
             members: map["members"] as? Int,
             webhooks: map["webhooks"] as! Int,
             wafRules: map["wafRules"] as! Int,
@@ -766,12 +874,22 @@ open class BillingPlan: Codable {
             topics: map["topics"] as! Int,
             authPhone: map["authPhone"] as! Int,
             domains: map["domains"] as! Int,
+            analyticsProperties: map["analyticsProperties"] as! Int,
             activityLogs: map["activityLogs"] as? Int,
             usageLogs: map["usageLogs"] as! Int,
             usageLogsIntervals: map["usageLogsIntervals"] as? [String],
             usageAggregateOnlyMetrics: map["usageAggregateOnlyMetrics"] as? [String],
             projectInactivityDays: map["projectInactivityDays"] as! Int,
             alertLimit: map["alertLimit"] as! Int,
+            monitors: map["monitors"] as! Int,
+            probes: map["probes"] as! Int,
+            monitorsAllowProbes: map["monitorsAllowProbes"] as! Bool,
+            alertInterval: map["alertInterval"] as! Int,
+            probeInterval: map["probeInterval"] as! Int,
+            escalations: map["escalations"] as! Int,
+            escalationSteps: map["escalationSteps"] as! Int,
+            escalationRepeat: map["escalationRepeat"] as? Int,
+            alertRetention: map["alertRetention"] as! Int,
             usage: map["usage"] as? [String: Any] != nil ? UsageBillingPlan.from(map: map["usage"] as! [String: Any]) : nil,
             addons: BillingPlanAddon.from(map: map["addons"] as! [String: Any]),
             budgetCapEnabled: map["budgetCapEnabled"] as! Bool,
@@ -788,6 +906,7 @@ open class BillingPlan: Codable {
             supportsOrganizationRoles: map["supportsOrganizationRoles"] as! Bool,
             supportsCredits: map["supportsCredits"] as! Bool,
             supportsDedicatedDatabases: map["supportsDedicatedDatabases"] as! Bool,
+            supportsAI: map["supportsAI"] as! Bool,
             supportsDisposableEmailValidation: map["supportsDisposableEmailValidation"] as! Bool,
             supportsCanonicalEmailValidation: map["supportsCanonicalEmailValidation"] as! Bool,
             supportsFreeEmailValidation: map["supportsFreeEmailValidation"] as! Bool,

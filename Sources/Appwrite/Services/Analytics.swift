@@ -532,6 +532,258 @@ open class Analytics: Service {
         )
     }
     ///
+    /// List the goals of an analytics property.
+    ///
+    /// - Parameters:
+    ///   - propertyId: String
+    ///   - queries: [String] (optional)
+    ///   - search: String (optional)
+    ///   - total: Bool (optional)
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.AnalyticsGoalList
+    ///
+    open func listGoals(
+        propertyId: String,
+        queries: [String]? = nil,
+        search: String? = nil,
+        total: Bool? = nil
+    ) async throws -> AppwriteModels.AnalyticsGoalList {
+        if propertyId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"propertyId\"")
+        }
+
+        let apiPath: String = "/analytics/properties/{propertyId}/goals"
+            .replacingOccurrences(of: "{propertyId}", with: try Client.encodePath(propertyId))
+
+        let apiParams: [String: Any?] = [
+            "queries": queries,
+            "search": search,
+            "total": total,
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.AnalyticsGoalList = { response in
+            return AppwriteModels.AnalyticsGoalList.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "GET",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// Create a goal on an analytics property. An `event` goal completes on a
+    /// custom event name; a `page` goal completes on a view of a matching path,
+    /// where `*` matches within one path segment and `**` across segments. Either
+    /// can be narrowed with `props.<key>` queries.
+    ///
+    /// - Parameters:
+    ///   - propertyId: String
+    ///   - goalId: String
+    ///   - name: String
+    ///   - type: AppwriteEnums.AnalyticsGoalType
+    ///   - eventName: String (optional)
+    ///   - pagePath: String (optional)
+    ///   - queries: [String] (optional)
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.AnalyticsGoal
+    ///
+    open func createGoal(
+        propertyId: String,
+        goalId: String,
+        name: String,
+        type: AppwriteEnums.AnalyticsGoalType,
+        eventName: String? = nil,
+        pagePath: String? = nil,
+        queries: [String]? = nil
+    ) async throws -> AppwriteModels.AnalyticsGoal {
+        if propertyId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"propertyId\"")
+        }
+
+        let apiPath: String = "/analytics/properties/{propertyId}/goals"
+            .replacingOccurrences(of: "{propertyId}", with: try Client.encodePath(propertyId))
+
+        let apiParams: [String: Any?] = [
+            "goalId": goalId,
+            "name": name,
+            "type": type.rawValue,
+            "eventName": eventName,
+            "pagePath": pagePath,
+            "queries": queries,
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.AnalyticsGoal = { response in
+            return AppwriteModels.AnalyticsGoal.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "POST",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// Get an analytics goal by its unique ID.
+    ///
+    /// - Parameters:
+    ///   - propertyId: String
+    ///   - goalId: String
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.AnalyticsGoal
+    ///
+    open func getGoal(
+        propertyId: String,
+        goalId: String
+    ) async throws -> AppwriteModels.AnalyticsGoal {
+        if propertyId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"propertyId\"")
+        }
+        if goalId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"goalId\"")
+        }
+
+        let apiPath: String = "/analytics/properties/{propertyId}/goals/{goalId}"
+            .replacingOccurrences(of: "{propertyId}", with: try Client.encodePath(propertyId))
+            .replacingOccurrences(of: "{goalId}", with: try Client.encodePath(goalId))
+
+        let apiParams: [String: Any] = [:]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.AnalyticsGoal = { response in
+            return AppwriteModels.AnalyticsGoal.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "GET",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// Update an analytics goal. Only the attributes you pass are changed; omitted
+    /// attributes keep their current value. Switching `type` also needs the
+    /// matching `eventName` or `pagePath`, and an empty value for the other.
+    ///
+    /// - Parameters:
+    ///   - propertyId: String
+    ///   - goalId: String
+    ///   - name: String (optional)
+    ///   - type: AppwriteEnums.AnalyticsGoalType (optional)
+    ///   - eventName: String (optional)
+    ///   - pagePath: String (optional)
+    ///   - queries: [String] (optional)
+    /// - Throws: Exception if the request fails
+    /// - Returns: AppwriteModels.AnalyticsGoal
+    ///
+    open func updateGoal(
+        propertyId: String,
+        goalId: String,
+        name: String? = nil,
+        type: AppwriteEnums.AnalyticsGoalType? = nil,
+        eventName: String? = nil,
+        pagePath: String? = nil,
+        queries: [String]? = nil
+    ) async throws -> AppwriteModels.AnalyticsGoal {
+        if propertyId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"propertyId\"")
+        }
+        if goalId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"goalId\"")
+        }
+
+        let apiPath: String = "/analytics/properties/{propertyId}/goals/{goalId}"
+            .replacingOccurrences(of: "{propertyId}", with: try Client.encodePath(propertyId))
+            .replacingOccurrences(of: "{goalId}", with: try Client.encodePath(goalId))
+
+        let apiParams: [String: Any?] = [
+            "name": name,
+            "type": type?.rawValue,
+            "eventName": eventName,
+            "pagePath": pagePath,
+            "queries": queries,
+        ]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        let converter: (Any) throws -> AppwriteModels.AnalyticsGoal = { response in
+            return AppwriteModels.AnalyticsGoal.from(map: response as! [String: Any])
+        }
+
+        return try await client.call(
+            method: "PATCH",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams,
+            converter: converter
+        )
+    }
+    ///
+    /// Delete an analytics goal. Its conversions are computed at read time, so no
+    /// event data is removed.
+    ///
+    /// - Parameters:
+    ///   - propertyId: String
+    ///   - goalId: String
+    /// - Throws: Exception if the request fails
+    /// - Returns: Any
+    ///
+    open func deleteGoal(
+        propertyId: String,
+        goalId: String
+    ) async throws -> Any {
+        if propertyId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"propertyId\"")
+        }
+        if goalId.isEmpty {
+            throw AppwriteError(message: "Missing required parameter: \"goalId\"")
+        }
+
+        let apiPath: String = "/analytics/properties/{propertyId}/goals/{goalId}"
+            .replacingOccurrences(of: "{propertyId}", with: try Client.encodePath(propertyId))
+            .replacingOccurrences(of: "{goalId}", with: try Client.encodePath(goalId))
+
+        let apiParams: [String: Any] = [:]
+
+        let apiHeaders: [String: String] = [
+            "X-Appwrite-Project": client.config["project"] ?? "",
+            "content-type": "application/json",
+            "accept": "application/json",
+        ]
+
+        return try await client.call(
+            method: "DELETE",
+            path: apiPath,
+            headers: apiHeaders,
+            params: apiParams
+        )
+    }
+    ///
     /// Read analytics metrics (visitors, sessions, pageviews, events, bounceRate,
     /// …) for a property over a date range.
     ///
@@ -555,7 +807,23 @@ open class Analytics: Service {
     /// Custom event props: `dimensions[]=props` ranks the prop keys seen in the
     /// window, and adding `propKey` ranks the values of that one key. `queries[]`
     /// filters on a prop's value with the `props.<key>` attribute, e.g.
-    /// `equal("props.plan", ["pro"])`.
+    /// `Query.equal("props.plan", ["pro"])`.
+    ///
+    /// Breakdown rows read from events carry `firstSeen` and `lastSeen`, the first
+    /// and last event time for that value in the window. For a mobile app,
+    /// `dimensions[]=props` with `propKey=appVersion` lists its releases with when
+    /// each was first seen, and `Query.equal("props.appVersion", ["1.2.0",
+    /// "1.3.0"])` narrows a series or breakdown to those versions.
+    ///
+    /// **Totals include bots** (crawlers, AI agents, monitors). For human traffic
+    /// only, filter with `Query.equal("trafficType", ["human"])`; break down by
+    /// `trafficType`, `botCategory` or `botName` to analyse the bots.
+    ///
+    /// Goals: pass `goalId` to add `conversions`, `conversionEvents` and
+    /// `conversionRate` to every row; `visitors` stays the row's full population.
+    /// `dimensions[]=goal` returns one row per goal, with `value` the goal name,
+    /// `visitors` its converters and `events` its completions. `goalId` is not
+    /// available with the `entryPage` and `exitPage` breakdowns yet.
     ///
     /// Combining `dimensions[]` with `interval` is not supported yet. `queries[]`
     /// filters the underlying events using standard Utopia query syntax.
@@ -566,6 +834,7 @@ open class Analytics: Service {
     ///   - interval: AppwriteEnums.AnalyticsInterval (optional)
     ///   - dimensions: [AppwriteEnums.AnalyticsDimension] (optional)
     ///   - propKey: String (optional)
+    ///   - goalId: String (optional)
     ///   - dateRange: String (optional)
     ///   - startAt: String (optional)
     ///   - endAt: String (optional)
@@ -580,6 +849,7 @@ open class Analytics: Service {
         interval: AppwriteEnums.AnalyticsInterval? = nil,
         dimensions: [AppwriteEnums.AnalyticsDimension]? = nil,
         propKey: String? = nil,
+        goalId: String? = nil,
         dateRange: String? = nil,
         startAt: String? = nil,
         endAt: String? = nil,
@@ -598,6 +868,7 @@ open class Analytics: Service {
             "interval": interval?.rawValue,
             "dimensions": dimensions?.map { $0.rawValue },
             "propKey": propKey,
+            "goalId": goalId,
             "dateRange": dateRange,
             "startAt": startAt,
             "endAt": endAt,
